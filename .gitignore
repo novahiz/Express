@@ -30,8 +30,19 @@ yarn-error.*
 .DS_Store
 *.pem
 
+# editors / local assistants
+.idea/
+.vscode/
+.gemini/
+
 # local env files
+.env
 .env*.local
+
+# local audit and screenshots
+scratch/
+screen.png
+verify_final.png
 
 # typescript
 *.tsbuildinfo
@@ -39,3 +50,10 @@ yarn-error.*
 # generated native folders
 /ios
 /android
+
+# Playwright screenshots
+playwright-*.png
+
+# logs
+*.log
+expo-start.log

@@ -1,0 +1,196 @@
+import React from 'react';
+import { 
+  StyleSheet, 
+  View, 
+  Text, 
+  TouchableOpacity, 
+  KeyboardAvoidingView, 
+  Platform, 
+  ScrollView, 
+  Dimensions, 
+  ActivityIndicator 
+} from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
+import { ChevronLeft, ArrowRight, CheckCircle2 } from 'lucide-react-native';
+import { useTheme } from '../../../core/theme/ThemeContext';
+import AppBackground from '../../../core/components/AppBackground';
+import ModernToast from '../../../core/components/ModernToast';
+import { useSignUp } from '../hooks/use-signup';
+import { Step1, Step2 } from '../components/SignUpSteps';
+import CountryPicker, { DARK_THEME, DEFAULT_THEME } from 'react-native-country-picker-modal';
+import { CountrySelectionModal, Country } from '../components/CountrySelectionModal';
+
+const { width } = Dimensions.get('window');
+
+export function SignUpScreen() {
+  const { colors } = useTheme();
+  const {
+    step,
+    role,
+    setRole,
+    showPassword,
+    setShowPassword,
+    loading,
+    toastRef,
+    formData,
+    handleInputChange,
+    handleNext,
+    handleBack,
+    showCountryPicker,
+    setShowCountryPicker,
+    showMainCountryPicker,
+    setShowMainCountryPicker,
+    countryCode,
+    setCountryCode,
+    callingCode,
+    setCallingCode
+  } = useSignUp();
+  
+  const isDark = colors.background === '#111827'; // rough check or use hook if available
+
+  const onCountrySelect = (country: Country) => {
+    handleInputChange('country', country.name);
+    // Optionally update the phone calling code too if it's the same country
+    setCountryCode(country.code as any);
+    setCallingCode(country.callingCode);
+  };
+
+  return (
+    <View style={styles.container}>
+      <AppBackground variant="welcome" />
+      <SafeAreaView style={{ flex: 1 }} edges={['top', 'left', 'right', 'bottom']}>
+        <View style={styles.header}>
+          <TouchableOpacity onPress={handleBack} style={styles.backBtn}>
+            <ChevronLeft size={28} color={colors.text} />
+          </TouchableOpacity>
+          
+          <View style={styles.progressContainer}>
+            {[0, 1].map((i) => (
+              <View 
+                key={i} 
+                style={[
+                  styles.progressDot, 
+                  { backgroundColor: step >= i ? colors.primary : colors.border },
+                  step === i && { width: 30 }
+                ]} 
+              />
+            ))}
+          </View>
+        </View>
+
+        <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : 'height'} style={{ flex: 1 }}>
+          <ScrollView 
+            contentContainerStyle={styles.scrollContent}
+            showsVerticalScrollIndicator={false}
+          >
+            {step === 0 && (
+              <Step1 
+                formData={formData} 
+                handleInputChange={handleInputChange} 
+                role={role} 
+                onCountryPress={() => setShowMainCountryPicker(true)}
+              />
+            )}
+            {step === 1 && (
+              <Step2 
+                formData={formData} 
+                handleInputChange={handleInputChange} 
+                showPassword={showPassword} 
+                setShowPassword={setShowPassword} 
+                role={role}
+                showCountryPicker={showCountryPicker}
+                setShowCountryPicker={setShowCountryPicker}
+                countryCode={countryCode}
+                setCountryCode={setCountryCode}
+                callingCode={callingCode}
+                setCallingCode={setCallingCode}
+              />
+            )}
+
+            <View style={styles.footer}>
+              <TouchableOpacity 
+                style={[styles.nextBtn, { backgroundColor: colors.primary }]} 
+                onPress={handleNext}
+                disabled={loading}
+              >
+                {loading ? (
+                  <ActivityIndicator color="#FFF" />
+                ) : (
+                  <>
+                    <Text style={styles.nextBtnText}>
+                      {step === 1 ? "Finaliser l'inscription" : "Continuer"}
+                    </Text>
+                    {step === 1 ? <CheckCircle2 size={22} color="#FFF" /> : <ArrowRight size={22} color="#FFF" />}
+                  </>
+                )}
+              </TouchableOpacity>
+
+              <Text style={[styles.footerInfo, { color: colors.muted }]}>
+                Étape {step + 1} sur 2
+              </Text>
+            </View>
+          </ScrollView>
+        </KeyboardAvoidingView>
+      </SafeAreaView>
+      <ModernToast ref={toastRef} />
+      
+      <CountrySelectionModal
+        visible={showMainCountryPicker}
+        onClose={() => setShowMainCountryPicker(false)}
+        onSelect={onCountrySelect}
+      />
+
+      <CountryPicker
+        countryCode={countryCode as any}
+        withFilter
+        withFlag
+        withCallingCode
+        withEmoji
+        onSelect={(country) => {
+          setCountryCode(country.cca2 as any);
+          setCallingCode(country.callingCode?.[0] || '');
+          setShowCountryPicker(false);
+        }}
+        visible={showCountryPicker}
+        onClose={() => setShowCountryPicker(false)}
+        theme={isDark ? DARK_THEME : DEFAULT_THEME}
+        containerButtonStyle={{ display: 'none' }}
+        translation="fra"
+      />
+    </View>
+
+  );
+}
+
+const styles = StyleSheet.create({
+  container: { flex: 1 },
+  header: { 
+    flexDirection: 'row', 
+    alignItems: 'center', 
+    justifyContent: 'space-between', 
+    paddingHorizontal: 24, 
+    paddingTop: 12, 
+    paddingBottom: 20 
+  },
+  backBtn: { width: 44, height: 44, borderRadius: 22, justifyContent: 'center', alignItems: 'center' },
+  progressContainer: { flexDirection: 'row', gap: 8 },
+  progressDot: { height: 6, width: 6, borderRadius: 3 },
+  scrollContent: { flexGrow: 1, justifyContent: 'center', paddingHorizontal: 24, paddingTop: 10, paddingBottom: 40 },
+  footer: { marginTop: 40, gap: 16 },
+  nextBtn: { 
+    height: 64, 
+    borderRadius: 24, 
+    flexDirection: 'row', 
+    alignItems: 'center', 
+    justifyContent: 'center', 
+    gap: 12,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.1,
+    shadowRadius: 8,
+    elevation: 4
+  },
+  nextBtnText: { color: '#FFF', fontSize: 17, fontWeight: '800' },
+  footerInfo: { textAlign: 'center', fontSize: 13, fontWeight: '600' }
+});
+

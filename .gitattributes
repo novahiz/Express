@@ -1,0 +1,12 @@
+android/
+ios/
+node_modules/
+dist/
+.env
+.expo/
+.idea/
+.vscode/
+*.log
+*.keystore
+*.jks
+.DS_Store

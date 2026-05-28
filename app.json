@@ -1,30 +1,74 @@
 {
   "expo": {
-    "name": "Express",
-    "slug": "Express",
+    "name": "OM Express",
+    "slug": "om-express",
     "version": "1.0.0",
+    "scheme": "express",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
     "newArchEnabled": true,
     "splash": {
-      "image": "./assets/splash-icon.png",
+      "image": "./assets/adaptive-icon.png",
       "resizeMode": "contain",
       "backgroundColor": "#ffffff"
     },
     "ios": {
-      "supportsTablet": true
+      "bundleIdentifier": "com.novah.express",
+      "infoPlist": {
+        "NSCameraUsageDescription": "OM Express utilise caméra pour scanner colis.",
+        "NSFaceIDUsageDescription": "OM Express utilise Face ID pour protéger zones sensibles.",
+        "NSLocationWhenInUseUsageDescription": "OM Express utilise position pour suivi livraisons.",
+        "NSPhotoLibraryUsageDescription": "OM Express utilise photos pour avatar profil."
+      },
+      "supportsTablet": true,
+      "splash": {
+        "image": "./assets/adaptive-icon.png",
+        "resizeMode": "contain",
+        "backgroundColor": "#ffffff"
+      }
     },
     "android": {
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
         "backgroundColor": "#ffffff"
       },
+      "permissions": [
+        "ACCESS_COARSE_LOCATION",
+        "ACCESS_FINE_LOCATION",
+        "CAMERA",
+        "READ_MEDIA_IMAGES",
+        "VIBRATE"
+      ],
       "edgeToEdgeEnabled": true,
-      "predictiveBackGestureEnabled": false
+      "predictiveBackGestureEnabled": false,
+      "package": "com.novah.express"
     },
     "web": {
       "favicon": "./assets/favicon.png"
-    }
+    },
+    "plugins": [
+      "expo-font",
+      "expo-local-authentication",
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "OM Express utilise caméra pour scanner colis."
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "OM Express utilise photos pour avatar profil."
+        }
+      ],
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "OM Express utilise position pour suivi livraisons."
+        }
+      ],
+      "expo-secure-store"
+    ]
   }
 }

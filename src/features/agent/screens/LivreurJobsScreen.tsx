@@ -1,0 +1,151 @@
+import React from 'react';
+import { StyleSheet, View, Text, FlatList, TouchableOpacity, RefreshControl, Platform, Alert } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
+import { BlurView } from 'expo-blur';
+import Animated, { FadeInRight, Layout } from 'react-native-reanimated';
+import { MapPin, Navigation, Filter, Circle, Activity } from 'lucide-react-native';
+
+import { useTheme } from '../../../core/theme/ThemeContext';
+import AppBackground from '../../../core/components/AppBackground';
+import { useOrderStore } from '../../../core/store/use-order-store';
+import { useAuthStore } from '../../../core/store/use-auth-store';
+
+export const LivreurJobsScreen: React.FC = () => {
+  const { colors, isDark } = useTheme();
+  const { user } = useAuthStore();
+  const { orders, fetchOrders, acceptOrder } = useOrderStore();
+  const [refreshing, setRefreshing] = React.useState(false);
+  const [expressOnly, setExpressOnly] = React.useState(false);
+
+  React.useEffect(() => {
+    if (user?.id) {
+      fetchOrders(user.id, { isAgent: true });
+    }
+  }, [fetchOrders, user?.id]);
+
+  const jobs = orders.filter((order) => order.status === 'pending');
+  const visibleJobs = expressOnly ? jobs.filter((job) => job.service === 'Express') : jobs;
+
+  const onRefresh = async () => {
+    if (!user?.id) return;
+    setRefreshing(true);
+    await fetchOrders(user.id, { isAgent: true });
+    setRefreshing(false);
+  };
+
+  const acceptJob = async (jobId: string) => {
+    if (!user?.id) return;
+    await acceptOrder(jobId, user.id);
+    Alert.alert('Mission acceptée', 'Mission ajoutée à votre tournée.');
+  };
+
+  const renderJobItem = ({ item, index }: { item: any; index: number }) => (
+    <Animated.View entering={FadeInRight.delay(index * 100).springify()} layout={Layout.springify()}>
+      <TouchableOpacity activeOpacity={0.7} style={[styles.jobCard, { backgroundColor: isDark ? 'rgba(255,255,255,0.03)' : 'rgba(255,255,255,0.7)' }]}>
+        <View style={styles.jobHeader}>
+          <View style={[styles.typeBadge, { backgroundColor: colors.primary + '15' }]}>
+            <Text style={[styles.typeText, { color: colors.primary }]}>{item.service || 'Standard'}</Text>
+          </View>
+          <Text style={[styles.jobPrice, { color: colors.primary }]}>{item.price}</Text>
+        </View>
+
+        <Text style={[styles.jobTitle, { color: colors.text }]}>Livraison #{item.id.slice(-6)}</Text>
+
+        <View style={styles.routeContainer}>
+          <View style={styles.timeline}>
+            <Circle size={8} fill={colors.primary} color={colors.primary} />
+            <View style={[styles.timelineLine, { backgroundColor: colors.muted + '20' }]} />
+            <MapPin size={10} color="#10B981" />
+          </View>
+          <View style={styles.routeDetails}>
+            <Text style={[styles.locText, { color: colors.text }]} numberOfLines={1}>{item.pickup || 'Point collecte'}</Text>
+            <View style={{ height: 12 }} />
+            <Text style={[styles.locText, { color: colors.text }]} numberOfLines={1}>{item.destination}</Text>
+          </View>
+        </View>
+
+        <BlurView intensity={isDark ? 20 : 40} tint={isDark ? 'dark' : 'light'} style={styles.cardFooter}>
+          <View style={styles.infoRow}>
+            <Navigation size={14} color={colors.muted} />
+            <Text style={[styles.infoText, { color: colors.muted }]}>Mission disponible</Text>
+          </View>
+          <TouchableOpacity style={[styles.acceptBtn, { backgroundColor: colors.primary }]} onPress={() => acceptJob(item.id)}>
+            <Text style={styles.acceptBtnText}>ACCEPTER MISSION</Text>
+          </TouchableOpacity>
+        </BlurView>
+      </TouchableOpacity>
+    </Animated.View>
+  );
+
+  return (
+    <View style={styles.container}>
+      <AppBackground />
+
+      <SafeAreaView edges={['top']} style={{ flex: 1 }}>
+        <View style={styles.header}>
+          <View>
+            <Text style={[styles.headerTitle, { color: colors.text }]}>Missions</Text>
+            <Text style={[styles.headerSub, { color: colors.muted }]}>Flux en temps réel</Text>
+          </View>
+          <TouchableOpacity
+            style={[styles.filterBtn, { backgroundColor: expressOnly ? colors.primary : isDark ? 'rgba(255,255,255,0.05)' : '#F5F5F5' }]}
+            onPress={() => setExpressOnly((value) => !value)}
+          >
+            <Filter size={20} color={expressOnly ? '#FFF' : colors.text} />
+          </TouchableOpacity>
+        </View>
+
+        <FlatList
+          data={visibleJobs}
+          renderItem={renderJobItem}
+          keyExtractor={(item) => item.id}
+          contentContainerStyle={styles.listContent}
+          showsVerticalScrollIndicator={false}
+          refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor={colors.primary} colors={[colors.primary]} />}
+          ListEmptyComponent={
+            <View style={styles.emptyState}>
+              <Activity size={48} color={colors.muted} style={{ opacity: 0.5 }} />
+              <Text style={[styles.emptyText, { color: colors.text }]}>Silence radio...</Text>
+              <Text style={[styles.emptySub, { color: colors.muted }]}>Aucune mission disponible pour le moment.</Text>
+            </View>
+          }
+        />
+      </SafeAreaView>
+    </View>
+  );
+};
+
+const styles = StyleSheet.create({
+  container: { flex: 1 },
+  header: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', paddingHorizontal: 24, paddingVertical: 20 },
+  headerTitle: { fontSize: 28, fontWeight: '900', letterSpacing: -0.5 },
+  headerSub: { fontSize: 13, fontWeight: '600', marginTop: 2 },
+  filterBtn: { width: 48, height: 48, borderRadius: 16, justifyContent: 'center', alignItems: 'center', borderWidth: 1, borderColor: 'rgba(155,161,166,0.1)' },
+  listContent: { padding: 20, paddingBottom: 100 },
+  jobCard: {
+    borderRadius: 32,
+    padding: 24,
+    marginBottom: 20,
+    borderWidth: 1,
+    borderColor: 'rgba(155,161,166,0.05)',
+    ...Platform.select({ ios: { shadowColor: '#000', shadowOffset: { width: 0, height: 4 }, shadowOpacity: 0.05, shadowRadius: 12 }, android: { elevation: 2 } }),
+  },
+  jobHeader: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 16 },
+  typeBadge: { paddingHorizontal: 12, paddingVertical: 6, borderRadius: 10 },
+  typeText: { fontSize: 10, fontWeight: '900', textTransform: 'uppercase', letterSpacing: 0.5 },
+  jobPrice: { fontSize: 20, fontWeight: '900', letterSpacing: -0.5 },
+  jobTitle: { fontSize: 18, fontWeight: '800', marginBottom: 20 },
+  routeContainer: { flexDirection: 'row', marginBottom: 24, paddingLeft: 4 },
+  timeline: { alignItems: 'center', width: 20, marginRight: 16, paddingVertical: 4 },
+  timelineLine: { width: 1.5, flex: 1, marginVertical: 4, borderStyle: 'dashed', borderRadius: 1 },
+  routeDetails: { flex: 1 },
+  locText: { fontSize: 14, fontWeight: '700', opacity: 0.8 },
+  cardFooter: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', padding: 12, paddingRight: 8, borderRadius: 20, overflow: 'hidden', borderWidth: 1, borderColor: 'rgba(255,255,255,0.05)' },
+  infoRow: { flexDirection: 'row', alignItems: 'center', gap: 8, paddingLeft: 8 },
+  infoText: { fontSize: 13, fontWeight: '800' },
+  acceptBtn: { paddingHorizontal: 20, paddingVertical: 12, borderRadius: 14, shadowColor: '#000', shadowOffset: { width: 0, height: 4 }, shadowOpacity: 0.2, shadowRadius: 8 },
+  acceptBtnText: { color: '#FFF', fontSize: 11, fontWeight: '900', letterSpacing: 0.5 },
+  emptyState: { flex: 1, alignItems: 'center', justifyContent: 'center', marginTop: 100, gap: 16 },
+  emptyText: { fontSize: 20, fontWeight: '900', letterSpacing: -0.5 },
+  emptySub: { fontSize: 14, fontWeight: '600', textAlign: 'center', paddingHorizontal: 40, opacity: 0.6 },
+});

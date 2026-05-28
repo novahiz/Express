@@ -1,5 +1,5 @@
 import React from 'react';
-import { StyleSheet, View, Text, TouchableOpacity, Image as RNImage, Platform } from 'react-native';
+import { StyleSheet, View, Text, TouchableOpacity, Platform } from 'react-native';
 import { Image } from 'expo-image';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import Animated, { 
@@ -83,7 +83,7 @@ export function HomeScreen() {
                 accessibilityLabel="Avatar utilisateur"
               />
             </TouchableOpacity>
-            <Text style={[styles.stickyTitle, { color: colors.text }]}>Express</Text>
+            <Text style={[styles.stickyTitle, { color: colors.text }]}>OM Express</Text>
             <TouchableOpacity 
               onPress={() => navigation.navigate('Notifications')}
               accessibilityLabel="Notifications"
@@ -120,7 +120,9 @@ export function HomeScreen() {
 
           <PromoSlider promos={promos.length > 0 ? promos : [{ id: '1', title: 'Première course?', code: 'HELLO20', discount: '-20%', color: '#1D3557' }]} colors={colors} />
 
-          <View style={styles.sectionHeader}><Text style={[styles.sectionTitle, { color: colors.text }]}>{t('home.services_title')}</Text></View>
+          <View style={styles.sectionHeader}>
+            <Text style={[styles.sectionTitle, { color: colors.text }]}>{t('home.services_title')}</Text>
+          </View>
           <ServicesGrid 
               services={displayServices} 
               navigation={navigation} 
@@ -173,13 +175,13 @@ const styles = StyleSheet.create({
   blurContainer: { width: '100%', borderBottomWidth: 1, borderBottomColor: 'rgba(0,0,0,0.05)' },
   stickyContent: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 20, paddingVertical: 10, paddingTop: Platform.OS === 'ios' ? 0 : 15 },
   stickyAvatar: { width: 32, height: 32, borderRadius: 16, borderWidth: 1, borderColor: 'rgba(0,0,0,0.1)' },
-  stickyTitle: { fontSize: 18, fontWeight: '800' },
+  stickyTitle: { fontSize: 18, fontWeight: '900', letterSpacing: -0.3 },
   notifDot: { position: 'absolute', top: 5, right: 5, width: 8, height: 8, borderRadius: 4, borderWidth: 1.5, borderColor: '#FFF' },
-  scrollContent: { paddingHorizontal: 20, paddingBottom: 100 },
+  scrollContent: { paddingHorizontal: 20, paddingBottom: 100, paddingTop: 70 },
   closedBanner: { flexDirection: 'row', alignItems: 'center', padding: 15, borderRadius: 18, marginBottom: 20, gap: 12 },
-  closedBannerText: { fontSize: 13, fontWeight: 'bold' },
+  closedBannerText: { fontSize: 13, fontWeight: '800' },
   sectionHeader: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginTop: 10, marginBottom: 15 },
-  sectionTitle: { fontSize: 20, fontWeight: 'bold' },
+  sectionTitle: { fontSize: 22, fontWeight: '900', letterSpacing: -0.4 },
   recentCard: { borderRadius: 24, padding: 10, marginBottom: 30 },
   recentItem: { flexDirection: 'row', alignItems: 'center', paddingVertical: 15, paddingHorizontal: 10 },
   recentIcon: { width: 44, height: 44, borderRadius: 12, justifyContent: 'center', alignItems: 'center' },

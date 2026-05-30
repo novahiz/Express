@@ -127,116 +127,116 @@ export default function ForgotPasswordScreen() {
 }
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-  },
-  safeArea: {
-    flex: 1,
-  },
-  scrollContent: {
-    paddingHorizontal: 24,
-    paddingTop: 10,
-    paddingBottom: 40,
-  },
   backButton: {
-    width: 44,
-    height: 44,
-    borderRadius: 22,
     alignItems: 'center',
+    borderRadius: 22,
+    height: 44,
     justifyContent: 'center',
     marginBottom: 20,
-  },
-  header: {
-    alignItems: 'center',
-    marginBottom: 28,
+    width: 44,
   },
   badge: {
-    marginTop: 18,
-    height: 34,
-    borderRadius: 17,
-    paddingHorizontal: 12,
-    flexDirection: 'row',
     alignItems: 'center',
+    borderRadius: 17,
+    flexDirection: 'row',
     gap: 8,
+    height: 34,
+    marginTop: 18,
+    paddingHorizontal: 12,
   },
   badgeText: {
     fontSize: 13,
     fontWeight: '800',
   },
-  title: {
-    marginTop: 18,
-    fontSize: 30,
-    fontWeight: '800',
-    textAlign: 'center',
-  },
-  subtitle: {
-    marginTop: 8,
-    fontSize: 14,
-    lineHeight: 21,
-    textAlign: 'center',
-    maxWidth: 320,
+  buttonText: {
+    color: '#FFF',
+    fontSize: 16,
+    fontWeight: '900',
   },
   card: {
     borderRadius: 32,
-    padding: 24,
     overflow: 'hidden',
+    padding: 24,
+  },
+  container: {
+    flex: 1,
   },
   form: {
     width: '100%',
   },
-  infoStrip: {
-    borderWidth: 1,
-    borderRadius: 18,
-    paddingVertical: 14,
-    paddingHorizontal: 14,
-    flexDirection: 'row',
+  header: {
     alignItems: 'center',
+    marginBottom: 28,
+  },
+  infoStrip: {
+    alignItems: 'center',
+    borderRadius: 18,
+    borderWidth: 1,
+    flexDirection: 'row',
     gap: 10,
     marginBottom: 22,
+    paddingHorizontal: 14,
+    paddingVertical: 14,
   },
   infoStripText: {
     flex: 1,
     fontSize: 13,
-    lineHeight: 18,
     fontWeight: '600',
-  },
-  inputGroup: {
-    marginBottom: 20,
-  },
-  label: {
-    fontSize: 13,
-    fontWeight: '800',
-    marginBottom: 8,
-    marginLeft: 4,
-    textTransform: 'uppercase',
-    letterSpacing: 0.5,
-  },
-  inputWrapper: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    height: 56,
-    borderWidth: 1.5,
-    borderRadius: 18,
-    paddingHorizontal: 16,
-  },
-  inputIcon: {
-    marginRight: 12,
+    lineHeight: 18,
   },
   input: {
     flex: 1,
     fontSize: 15,
     fontWeight: '700',
   },
-  primaryButton: {
-    height: 62,
-    borderRadius: 22,
-    justifyContent: 'center',
+  inputGroup: {
+    marginBottom: 20,
+  },
+  inputIcon: {
+    marginRight: 12,
+  },
+  inputWrapper: {
     alignItems: 'center',
+    borderRadius: 18,
+    borderWidth: 1.5,
+    flexDirection: 'row',
+    height: 56,
+    paddingHorizontal: 16,
+  },
+  label: {
+    fontSize: 13,
+    fontWeight: '800',
+    letterSpacing: 0.5,
+    marginBottom: 8,
+    marginLeft: 4,
+    textTransform: 'uppercase',
+  },
+  primaryButton: {
+    alignItems: 'center',
+    borderRadius: 22,
+    height: 62,
+    justifyContent: 'center',
     marginTop: 10,
   },
-  buttonText: {
-    color: '#FFF',
-    fontSize: 16,
-    fontWeight: '900',
+  safeArea: {
+    flex: 1,
+  },
+  scrollContent: {
+    paddingBottom: 40,
+    paddingHorizontal: 24,
+    paddingTop: 10,
+  },
+  subtitle: {
+    fontSize: 14,
+    lineHeight: 21,
+    marginTop: 8,
+    maxWidth: 320,
+    textAlign: 'center',
+  },
+  title: {
+    fontSize: 30,
+    fontWeight: '800',
+    marginTop: 18,
+    textAlign: 'center',
   },
 });

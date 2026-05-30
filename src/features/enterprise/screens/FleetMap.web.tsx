@@ -57,40 +57,40 @@ export function FleetMap({ vehicles, colors, mapStyle }: FleetMapProps) {
 }
 
 const styles = StyleSheet.create({
-  webMap: {
-    position: 'relative',
-    overflow: 'hidden',
-  },
   grid: {
     ...StyleSheet.absoluteFillObject,
-    opacity: 0.18,
     backgroundColor: '#94A3B8',
+    opacity: 0.18,
+  },
+  webLegend: {
+    left: 18,
+    position: 'absolute',
+    top: 18,
+  },
+  webMap: {
+    overflow: 'hidden',
+    position: 'relative',
   },
   webMarker: {
-    position: 'absolute',
-    width: 36,
-    height: 36,
+    alignItems: 'center',
     borderRadius: 18,
     borderWidth: 2.5,
+    height: 36,
     justifyContent: 'center',
-    alignItems: 'center',
+    position: 'absolute',
     shadowColor: '#000',
     shadowOffset: { width: 0, height: 4 },
     shadowOpacity: 0.2,
     shadowRadius: 10,
-  },
-  webLegend: {
-    position: 'absolute',
-    top: 18,
-    left: 18,
-  },
-  webTitle: {
-    fontSize: 22,
-    fontWeight: '900',
+    width: 36,
   },
   webSubtitle: {
     fontSize: 12,
     fontWeight: '800',
     textTransform: 'uppercase',
+  },
+  webTitle: {
+    fontSize: 22,
+    fontWeight: '900',
   },
 });

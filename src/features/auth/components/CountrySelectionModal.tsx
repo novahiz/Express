@@ -127,91 +127,91 @@ export const CountrySelectionModal: React.FC<Props> = ({ visible, onClose, onSel
 };
 
 const styles = StyleSheet.create({
-  overlay: {
-    flex: 1,
-    justifyContent: 'center',
+  callingCode: {
+    fontSize: 13,
+    fontWeight: '600',
+  },
+  closeBtn: {
     alignItems: 'center',
-    backgroundColor: 'rgba(0,0,0,0.4)',
-    paddingHorizontal: 20,
+    borderRadius: 14,
+    height: 40,
+    justifyContent: 'center',
+    width: 40,
+  },
+  countryInfo: {
+    gap: 2,
+  },
+  countryItem: {
+    alignItems: 'center',
+    borderRadius: 20,
+    borderWidth: 1,
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    marginBottom: 10,
+    padding: 16,
+  },
+  countryMain: {
+    alignItems: 'center',
+    flexDirection: 'row',
+    gap: 16,
+  },
+  countryName: {
+    fontSize: 16,
+    fontWeight: '800',
+  },
+  flag: {
+    fontSize: 24,
+  },
+  header: {
+    alignItems: 'center',
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    padding: 24,
+    paddingBottom: 20,
+  },
+  iconBox: {
+    alignItems: 'center',
+    borderRadius: 16,
+    height: 48,
+    justifyContent: 'center',
+    width: 48,
+  },
+  listContent: {
+    paddingBottom: 32,
+    paddingHorizontal: 24,
   },
   modalContent: {
-    width: '100%',
-    maxHeight: height * 0.75,
     borderRadius: 32,
     borderWidth: 1,
+    elevation: 10,
+    maxHeight: height * 0.75,
     overflow: 'hidden',
     shadowColor: '#000',
     shadowOffset: { width: 0, height: 10 },
     shadowOpacity: 0.2,
     shadowRadius: 20,
-    elevation: 10,
+    width: '100%',
   },
-  header: {
-    flexDirection: 'row',
+  overlay: {
     alignItems: 'center',
-    justifyContent: 'space-between',
-    padding: 24,
-    paddingBottom: 20,
-  },
-  titleContainer: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 16,
-  },
-  iconBox: {
-    width: 48,
-    height: 48,
-    borderRadius: 16,
+    backgroundColor: 'rgba(0,0,0,0.4)',
+    flex: 1,
     justifyContent: 'center',
-    alignItems: 'center',
-  },
-  title: {
-    fontSize: 20,
-    fontWeight: '900',
-    letterSpacing: -0.5,
+    paddingHorizontal: 20,
   },
   subtitle: {
     fontSize: 13,
     fontWeight: '600',
     marginTop: 2,
   },
-  closeBtn: {
-    width: 40,
-    height: 40,
-    borderRadius: 14,
-    justifyContent: 'center',
+  title: {
+    fontSize: 20,
+    fontWeight: '900',
+    letterSpacing: -0.5,
+  },
+  titleContainer: {
     alignItems: 'center',
-  },
-  listContent: {
-    paddingHorizontal: 24,
-    paddingBottom: 32,
-  },
-  countryItem: {
     flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    padding: 16,
-    borderRadius: 20,
-    marginBottom: 10,
-    borderWidth: 1,
-  },
-  countryMain: {
-    flexDirection: 'row',
-    alignItems: 'center',
     gap: 16,
-  },
-  flag: {
-    fontSize: 24,
-  },
-  countryInfo: {
-    gap: 2,
-  },
-  countryName: {
-    fontSize: 16,
-    fontWeight: '800',
-  },
-  callingCode: {
-    fontSize: 13,
-    fontWeight: '600',
   },
 });

@@ -98,24 +98,24 @@ export function FocusableInputContainer({
 
 const styles = StyleSheet.create({
   container: {
-    flexDirection: 'row',
     alignItems: 'center',
-    height: 56,
-    borderWidth: 1.5,
     borderRadius: 18,
+    borderWidth: 1.5,
+    flexDirection: 'row',
+    height: 56,
     paddingHorizontal: 16,
   },
   focused: {
+    elevation: 2,
+    shadowOffset: { width: 0, height: 6 },
     shadowOpacity: 0.14,
     shadowRadius: 10,
-    shadowOffset: { width: 0, height: 6 },
-    elevation: 2,
-  },
-  left: {
-    marginRight: 12,
   },
   input: {
     flex: 1,
+  },
+  left: {
+    marginRight: 12,
   },
   right: {
     marginLeft: 8,

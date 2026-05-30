@@ -110,63 +110,30 @@ export default function ScannerModal({ visible, onClose, onScan }: ScannerModalP
 }
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
+  bottomCloseBtn: {
+    marginTop: 40,
   },
-  permissionContainer: {
-    flex: 1,
-    justifyContent: 'center',
-    alignItems: 'center',
-    padding: 20,
-  },
-  permissionText: {
-    fontSize: 18,
-    textAlign: 'center',
-    marginVertical: 20,
-    fontWeight: '500',
-  },
-  permissionBtn: {
-    paddingHorizontal: 30,
-    paddingVertical: 15,
-    borderRadius: 20,
-  },
-  permissionBtnText: {
-    color: 'white',
-    fontWeight: 'bold',
-    fontSize: 16,
-  },
+  bottomLeft: { bottom: 0, left: 0 },
+  bottomRight: { bottom: 0, right: 0 },
   closeBtn: {
     marginTop: 20,
     padding: 10,
   },
-  overlay: {
+  container: {
     flex: 1,
-    backgroundColor: 'rgba(0,0,0,0.5)',
   },
-  unfocusedContainer: {
-    flex: 1,
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-  middleRow: {
-    flexDirection: 'row',
-    height: SCAN_AREA_SIZE,
+  corner: {
+    borderWidth: 4,
+    height: 30,
+    position: 'absolute',
+    width: 30,
   },
   focusedContainer: {
-    width: SCAN_AREA_SIZE,
-    height: SCAN_AREA_SIZE,
     backgroundColor: 'transparent',
-    overflow: 'hidden',
     borderWidth: 1,
-  },
-  laser: {
-    position: 'absolute',
-    width: '100%',
-    height: 2,
-    shadowOffset: { width: 0, height: 0 },
-    shadowOpacity: 1,
-    shadowRadius: 10,
-    zIndex: 10,
+    height: SCAN_AREA_SIZE,
+    overflow: 'hidden',
+    width: SCAN_AREA_SIZE,
   },
   hintText: {
     color: 'white',
@@ -174,17 +141,50 @@ const styles = StyleSheet.create({
     fontWeight: '500',
     marginTop: 20,
   },
-  bottomCloseBtn: {
-    marginTop: 40,
-  },
-  corner: {
+  laser: {
+    height: 2,
     position: 'absolute',
-    width: 30,
-    height: 30,
-    borderWidth: 4,
+    shadowOffset: { width: 0, height: 0 },
+    shadowOpacity: 1,
+    shadowRadius: 10,
+    width: '100%',
+    zIndex: 10,
   },
-  topLeft: { top: 0, left: 0 },
-  topRight: { top: 0, right: 0 },
-  bottomLeft: { bottom: 0, left: 0 },
-  bottomRight: { bottom: 0, right: 0 },
+  middleRow: {
+    flexDirection: 'row',
+    height: SCAN_AREA_SIZE,
+  },
+  overlay: {
+    backgroundColor: 'rgba(0,0,0,0.5)',
+    flex: 1,
+  },
+  permissionBtn: {
+    borderRadius: 20,
+    paddingHorizontal: 30,
+    paddingVertical: 15,
+  },
+  permissionBtnText: {
+    color: 'white',
+    fontSize: 16,
+    fontWeight: 'bold',
+  },
+  permissionContainer: {
+    alignItems: 'center',
+    flex: 1,
+    justifyContent: 'center',
+    padding: 20,
+  },
+  permissionText: {
+    fontSize: 18,
+    fontWeight: '500',
+    marginVertical: 20,
+    textAlign: 'center',
+  },
+  topLeft: { left: 0, top: 0 },
+  topRight: { right: 0, top: 0 },
+  unfocusedContainer: {
+    alignItems: 'center',
+    flex: 1,
+    justifyContent: 'center',
+  },
 });

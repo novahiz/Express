@@ -2,6 +2,13 @@ const { getDefaultConfig } = require('expo/metro-config');
 
 const config = getDefaultConfig(__dirname);
 
+// Exclude server-side env files from bundling
+config.resolver.blockList = [
+  ...(config.resolver.blockList || []),
+  /.*\.env\.server\.local$/,
+  /.*\.env\.local$/,
+];
+
 // Path aliases for Metro resolver
 config.resolver.alias = {
   ...(config.resolver.alias || {}),

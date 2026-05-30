@@ -69,5 +69,12 @@ module.exports = {
         '@typescript-eslint/no-var-requires': 'off',
       },
     },
+    {
+      files: ['**/*.{ts,tsx}'],
+      rules: {
+        // Allow require for asset imports (React Native pattern)
+        '@typescript-eslint/no-var-requires': 'off',
+      },
+    },
   ],
 };

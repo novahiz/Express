@@ -146,100 +146,47 @@ export const SupportScreen: React.FC = () => {
 };
 
 const styles = StyleSheet.create({
+  backButton: { 
+    borderRadius: 12,
+    padding: 8,
+  },
   container: { 
     flex: 1,
   },
-  header: {
+  copyrightText: {
+    fontSize: 12,
+    marginTop: 4,
+  },
+  emergencyButton: {
+    alignItems: 'center',
+    borderRadius: 24,
+    elevation: 4,
     flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    paddingHorizontal: 16,
-    paddingVertical: 12,
-  },
-  headerTitle: { 
-    fontSize: 20, 
-    fontWeight: '800' as any,
-  },
-  backButton: { 
-    padding: 8,
-    borderRadius: 12,
-  },
-  scrollContent: { 
-    paddingHorizontal: 24,
-    paddingBottom: 40 
-  },
-  heroSection: {
-    alignItems: 'center',
-    marginBottom: 32,
-    marginTop: 16,
-  },
-  heroIcon: {
-    width: 88,
-    height: 88,
-    borderRadius: 44,
+    gap: 12,
     justifyContent: 'center',
-    alignItems: 'center',
-    marginBottom: 24,
-    shadowColor: '#FF6B00',
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.1,
-    shadowRadius: 8,
-    elevation: 2,
-  },
-  heroTitle: {
-    fontSize: 24,
-    fontWeight: '800' as any,
-    textAlign: 'center',
-    marginBottom: 12,
-  },
-  heroDesc: {
-    fontSize: 15,
-    textAlign: 'center',
-    paddingHorizontal: 20,
-    lineHeight: 22,
-    fontWeight: '500' as any,
-  },
-  optionsGrid: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    justifyContent: 'space-between',
-    gap: 16,
-  },
-  optionCard: {
-    width: (width - 64) / 2,
-    borderRadius: 28,
+    marginTop: 32,
     padding: 20,
-    borderWidth: 1,
+    shadowColor: '#EF4444',
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.2,
+    shadowRadius: 10,
   },
-  optionContent: {
-    alignItems: 'center',
-  },
-  iconWrapper: {
-    width: 56,
-    height: 56,
-    borderRadius: 20,
-    justifyContent: 'center',
-    alignItems: 'center',
-    marginBottom: 16,
-  },
-  optionTitle: {
+  emergencyText: {
+    color: '#FFF',
     fontSize: 16,
     fontWeight: '700' as any,
-    marginBottom: 6,
-    textAlign: 'center',
   },
-  optionDesc: {
-    fontSize: 12,
-    textAlign: 'center',
-    lineHeight: 16,
+  faqAnswer: {
+    fontSize: 13,
     fontWeight: '500' as any,
+    lineHeight: 19,
   },
   faqBox: {
     borderRadius: 20,
     borderWidth: 1,
+    gap: 16,
     marginTop: 20,
     padding: 18,
-    gap: 16,
   },
   faqItem: {
     gap: 6,
@@ -248,40 +195,93 @@ const styles = StyleSheet.create({
     fontSize: 14,
     fontWeight: '800' as any,
   },
-  faqAnswer: {
-    fontSize: 13,
-    lineHeight: 19,
-    fontWeight: '500' as any,
-  },
-  emergencyButton: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-    padding: 20,
-    borderRadius: 24,
-    marginTop: 32,
-    gap: 12,
-    shadowColor: '#EF4444',
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.2,
-    shadowRadius: 10,
-    elevation: 4,
-  },
-  emergencyText: {
-    color: '#FFF',
-    fontWeight: '700' as any,
-    fontSize: 16,
-  },
   footerInfo: {
-    marginTop: 48,
     alignItems: 'center',
+    marginTop: 48,
+  },
+  header: {
+    alignItems: 'center',
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    paddingHorizontal: 16,
+    paddingVertical: 12,
+  },
+  headerTitle: { 
+    fontSize: 20, 
+    fontWeight: '800' as any,
+  },
+  heroDesc: {
+    fontSize: 15,
+    fontWeight: '500' as any,
+    lineHeight: 22,
+    paddingHorizontal: 20,
+    textAlign: 'center',
+  },
+  heroIcon: {
+    alignItems: 'center',
+    borderRadius: 44,
+    elevation: 2,
+    height: 88,
+    justifyContent: 'center',
+    marginBottom: 24,
+    shadowColor: '#FF6B00',
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.1,
+    shadowRadius: 8,
+    width: 88,
+  },
+  heroSection: {
+    alignItems: 'center',
+    marginBottom: 32,
+    marginTop: 16,
+  },
+  heroTitle: {
+    fontSize: 24,
+    fontWeight: '800' as any,
+    marginBottom: 12,
+    textAlign: 'center',
+  },
+  iconWrapper: {
+    alignItems: 'center',
+    borderRadius: 20,
+    height: 56,
+    justifyContent: 'center',
+    marginBottom: 16,
+    width: 56,
+  },
+  optionCard: {
+    borderRadius: 28,
+    borderWidth: 1,
+    padding: 20,
+    width: (width - 64) / 2,
+  },
+  optionContent: {
+    alignItems: 'center',
+  },
+  optionDesc: {
+    fontSize: 12,
+    fontWeight: '500' as any,
+    lineHeight: 16,
+    textAlign: 'center',
+  },
+  optionTitle: {
+    fontSize: 16,
+    fontWeight: '700' as any,
+    marginBottom: 6,
+    textAlign: 'center',
+  },
+  optionsGrid: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: 16,
+    justifyContent: 'space-between',
+  },
+  scrollContent: { 
+    paddingBottom: 40,
+    paddingHorizontal: 24 
   },
   versionText: {
     fontSize: 12,
     fontWeight: '600' as any,
-  },
-  copyrightText: {
-    fontSize: 12,
-    marginTop: 4,
   }
 });

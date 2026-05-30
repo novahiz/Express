@@ -76,57 +76,53 @@ export function SignUpRoleModal({ visible, onClose, onSelectRole }: SignUpRoleMo
 }
 
 const styles = StyleSheet.create({
-  overlay: {
-    flex: 1,
-    backgroundColor: 'rgba(17, 24, 39, 0.36)',
-    justifyContent: 'center',
-    alignItems: 'center',
-    padding: 24,
-  },
   card: {
-    width: '100%',
-    maxWidth: 420,
     borderRadius: 24,
-    padding: 20,
     borderWidth: 1,
+    maxWidth: 420,
+    padding: 20,
+    width: '100%',
+  },
+  closeBtn: {
+    alignItems: 'center',
+    borderRadius: 16,
+    height: 32,
+    justifyContent: 'center',
+    width: 32,
   },
   headerRow: {
-    flexDirection: 'row',
     alignItems: 'center',
+    flexDirection: 'row',
     justifyContent: 'space-between',
     marginBottom: 6,
   },
-  title: {
-    fontSize: 20,
-    fontWeight: '800',
-  },
-  closeBtn: {
-    width: 32,
-    height: 32,
-    borderRadius: 16,
+  overlay: {
     alignItems: 'center',
+    backgroundColor: 'rgba(17, 24, 39, 0.36)',
+    flex: 1,
     justifyContent: 'center',
-  },
-  subtitle: {
-    fontSize: 14,
-    marginBottom: 16,
+    padding: 24,
   },
   roleButton: {
-    flexDirection: 'row',
     alignItems: 'center',
-    borderWidth: 1,
     borderRadius: 16,
-    paddingVertical: 14,
-    paddingHorizontal: 12,
+    borderWidth: 1,
+    flexDirection: 'row',
     marginTop: 10,
+    paddingHorizontal: 12,
+    paddingVertical: 14,
+  },
+  roleDesc: {
+    fontSize: 12,
+    marginTop: 2,
   },
   roleIconWrap: {
-    width: 40,
-    height: 40,
-    borderRadius: 12,
     alignItems: 'center',
+    borderRadius: 12,
+    height: 40,
     justifyContent: 'center',
     marginRight: 10,
+    width: 40,
   },
   roleTextWrap: {
     flex: 1,
@@ -135,8 +131,12 @@ const styles = StyleSheet.create({
     fontSize: 15,
     fontWeight: '800',
   },
-  roleDesc: {
-    fontSize: 12,
-    marginTop: 2,
+  subtitle: {
+    fontSize: 14,
+    marginBottom: 16,
+  },
+  title: {
+    fontSize: 20,
+    fontWeight: '800',
   },
 });

@@ -203,56 +203,16 @@ export const RevenueScreen: React.FC = () => {
 import { LinearGradient } from 'expo-linear-gradient';
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-  },
-  header: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    paddingHorizontal: 20,
-    paddingVertical: 15,
-  },
   backBtn: {
-    width: 40,
-    height: 40,
-    borderRadius: 12,
-    justifyContent: 'center',
     alignItems: 'center',
-  },
-  calendarBtn: {
-    width: 40,
-    height: 40,
     borderRadius: 12,
+    height: 40,
     justifyContent: 'center',
-    alignItems: 'center',
-  },
-  title: {
-    fontSize: 20,
-    fontWeight: '900',
-    letterSpacing: -0.5,
-  },
-  scrollContent: {
-    padding: 20,
-    paddingBottom: 40,
-  },
-  chartArea: {
-    marginBottom: 24,
-  },
-  mainBalanceCard: {
-    padding: 24,
-    borderRadius: 32,
-    height: 180,
-    justifyContent: 'space-between',
-    shadowColor: '#EA580C',
-    shadowOffset: { width: 0, height: 10 },
-    shadowOpacity: 0.3,
-    shadowRadius: 20,
-    elevation: 8,
+    width: 40,
   },
   balanceHeader: {
-    flexDirection: 'row',
     alignItems: 'center',
+    flexDirection: 'row',
     gap: 10,
   },
   balanceLabel: {
@@ -267,52 +227,74 @@ const styles = StyleSheet.create({
     fontWeight: '900',
     letterSpacing: -1,
   },
+  calendarBtn: {
+    alignItems: 'center',
+    borderRadius: 12,
+    height: 40,
+    justifyContent: 'center',
+    width: 40,
+  },
+  chartArea: {
+    marginBottom: 24,
+  },
+  chartBar: {
+    backgroundColor: 'white',
+    borderRadius: 4,
+    flex: 1,
+  },
   chartMock: {
-    flexDirection: 'row',
     alignItems: 'flex-end',
+    flexDirection: 'row',
     gap: 8,
     height: 60,
   },
-  chartBar: {
+  container: {
     flex: 1,
-    backgroundColor: 'white',
-    borderRadius: 4,
   },
-  statsGrid: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    gap: 12,
-    marginBottom: 32,
-  },
-  statCardWrapper: {
-    width: (width - 52) / 2,
-  },
-  statCard: {
-    padding: 20,
-    borderRadius: 28,
-    borderWidth: 1,
-    gap: 4,
-  },
-  statIconBox: {
-    width: 36,
-    height: 36,
-    borderRadius: 10,
-    justifyContent: 'center',
+  emptyState: {
     alignItems: 'center',
-    marginBottom: 8,
+    padding: 40,
   },
-  statVal: {
-    fontSize: 18,
+  exportBtn: {
+    alignItems: 'center',
+    borderRadius: 20,
+    elevation: 4,
+    flexDirection: 'row',
+    gap: 12,
+    height: 60,
+    justifyContent: 'center',
+    marginTop: 20,
+    shadowColor: '#EA580C',
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.2,
+    shadowRadius: 10,
+  },
+  exportText: {
+    color: 'white',
+    fontSize: 16,
     fontWeight: '900',
   },
-  statLabelText: {
-    fontSize: 12,
-    fontWeight: '700',
+  header: {
+    alignItems: 'center',
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    paddingHorizontal: 20,
+    paddingVertical: 15,
   },
-  statSubText: {
-    fontSize: 10,
-    fontWeight: '800',
-    marginTop: 4,
+  mainBalanceCard: {
+    borderRadius: 32,
+    elevation: 8,
+    height: 180,
+    justifyContent: 'space-between',
+    padding: 24,
+    shadowColor: '#EA580C',
+    shadowOffset: { width: 0, height: 10 },
+    shadowOpacity: 0.3,
+    shadowRadius: 20,
+  },
+  scrollContent: {
+    padding: 20,
+    paddingBottom: 40,
   },
   sectionHeader: {
     marginBottom: 16,
@@ -323,68 +305,86 @@ const styles = StyleSheet.create({
     letterSpacing: 1.5,
     opacity: 0.5,
   },
-  txCard: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    padding: 16,
-    borderRadius: 24,
-    marginBottom: 12,
+  statCard: {
+    borderRadius: 28,
     borderWidth: 1,
+    gap: 4,
+    padding: 20,
   },
-  txIconBox: {
-    width: 44,
-    height: 44,
-    borderRadius: 14,
-    justifyContent: 'center',
+  statCardWrapper: {
+    width: (width - 52) / 2,
+  },
+  statIconBox: {
     alignItems: 'center',
+    borderRadius: 10,
+    height: 36,
+    justifyContent: 'center',
+    marginBottom: 8,
+    width: 36,
   },
-  txMainInfo: {
-    flex: 1,
-    marginLeft: 16,
-    gap: 2,
-  },
-  txTitle: {
-    fontSize: 15,
-    fontWeight: '800',
-  },
-  txSubtitle: {
+  statLabelText: {
     fontSize: 12,
-    fontWeight: '600',
+    fontWeight: '700',
   },
-  txAmountContainer: {
-    alignItems: 'flex-end',
-    gap: 2,
+  statSubText: {
+    fontSize: 10,
+    fontWeight: '800',
+    marginTop: 4,
+  },
+  statVal: {
+    fontSize: 18,
+    fontWeight: '900',
+  },
+  statsGrid: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: 12,
+    marginBottom: 32,
+  },
+  title: {
+    fontSize: 20,
+    fontWeight: '900',
+    letterSpacing: -0.5,
   },
   txAmount: {
     fontSize: 16,
     fontWeight: '900',
   },
+  txAmountContainer: {
+    alignItems: 'flex-end',
+    gap: 2,
+  },
+  txCard: {
+    alignItems: 'center',
+    borderRadius: 24,
+    borderWidth: 1,
+    flexDirection: 'row',
+    marginBottom: 12,
+    padding: 16,
+  },
   txFeeLabel: {
     fontSize: 10,
     fontWeight: '700',
   },
-  exportBtn: {
-    flexDirection: 'row',
+  txIconBox: {
     alignItems: 'center',
+    borderRadius: 14,
+    height: 44,
     justifyContent: 'center',
-    height: 60,
-    borderRadius: 20,
-    marginTop: 20,
-    gap: 12,
-    shadowColor: '#EA580C',
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.2,
-    shadowRadius: 10,
-    elevation: 4,
+    width: 44,
   },
-  exportText: {
-    color: 'white',
-    fontSize: 16,
-    fontWeight: '900',
+  txMainInfo: {
+    flex: 1,
+    gap: 2,
+    marginLeft: 16,
   },
-  emptyState: {
-    padding: 40,
-    alignItems: 'center',
+  txSubtitle: {
+    fontSize: 12,
+    fontWeight: '600',
+  },
+  txTitle: {
+    fontSize: 15,
+    fontWeight: '800',
   },
 });
 

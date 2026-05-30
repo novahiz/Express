@@ -40,19 +40,19 @@ export const OfflineBanner = () => {
 
 const styles = StyleSheet.create({
   container: {
-    position: 'absolute',
-    top: 0,
-    left: 0,
-    right: 0,
     backgroundColor: '#EF4444',
-    zIndex: 9999,
+    left: 0,
     paddingBottom: 10,
+    position: 'absolute',
+    right: 0,
+    top: 0,
+    zIndex: 9999,
   },
   content: {
-    flexDirection: 'row',
     alignItems: 'center',
-    justifyContent: 'center',
+    flexDirection: 'row',
     gap: 8,
+    justifyContent: 'center',
   },
   text: {
     color: '#FFF',

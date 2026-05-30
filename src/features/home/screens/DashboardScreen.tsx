@@ -38,7 +38,7 @@ export default function DashboardScreen() {
   const { colors, isDark } = useTheme();
 
   return (
-    <SafeAreaView style={[styles.container]}>
+    <SafeAreaView style={styles.container}>
       <AppBackground variant="welcome" />
       <View style={styles.innerContent}>
       <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={styles.scrollContent}>
@@ -154,123 +154,31 @@ export default function DashboardScreen() {
 }
 
 const styles = StyleSheet.create({
+  activeOrderCard: {
+    borderRadius: 30,
+    marginBottom: 30,
+    padding: 20, // Style Variant 3
+  },
+  categoryCard: {
+    alignItems: 'center',
+    borderRadius: 30,
+    elevation: 2,
+    padding: 20,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.05,
+    shadowRadius: 10,
+  },
+  categoryName: {
+    fontSize: 14,
+    fontWeight: '600',
+  },
   container: {
     flex: 1,
   },
-  innerContent: {
-    flex: 1,
-  },
-  scrollContent: {
-    padding: 20,
-    paddingBottom: 100,
-  },
-  header: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    marginBottom: 25,
-  },
   greeting: {
-    fontSize: 16,
     fontFamily: 'Inter_400Regular',
-  },
-  userName: {
-    fontSize: 24,
-    fontWeight: '700',
-    fontFamily: 'Outfit_700Bold',
-  },
-  profileButton: {
-    width: 48,
-    height: 48,
-    borderRadius: 24,
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-  searchContainer: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    paddingHorizontal: 15,
-    height: 55,
-    borderRadius: 20,
-    marginBottom: 25,
-  },
-  searchInput: {
-    flex: 1,
-    marginLeft: 10,
     fontSize: 16,
-    fontFamily: 'Inter_400Regular',
-  },
-  activeOrderCard: {
-    padding: 20,
-    marginBottom: 30,
-    borderRadius: 30, // Style Variant 3
-  },
-  orderHeader: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    marginBottom: 15,
-  },
-  statusBadge: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    paddingHorizontal: 10,
-    paddingVertical: 5,
-    borderRadius: 12,
-  },
-  statusDot: {
-    width: 6,
-    height: 6,
-    borderRadius: 3,
-    marginRight: 6,
-  },
-  statusText: {
-    fontSize: 12,
-    fontWeight: '600',
-  },
-  orderTime: {
-    fontSize: 12,
-  },
-  orderProgressContainer: {
-    marginBottom: 15,
-  },
-  progressBar: {
-    height: 6,
-    borderRadius: 3,
-    marginBottom: 8,
-  },
-  progressFill: {
-    height: '100%',
-    borderRadius: 3,
-  },
-  progressIcons: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    paddingHorizontal: 2,
-  },
-  orderFooter: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-  },
-  orderLabel: {
-    fontSize: 15,
-    fontWeight: '600',
-  },
-  sectionHeader: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    marginBottom: 15,
-  },
-  sectionTitle: {
-    fontSize: 18,
-    fontWeight: '700',
-    fontFamily: 'Outfit_700Bold',
-  },
-  viewAll: {
-    fontSize: 14,
-    fontWeight: '600',
   },
   grid: {
     flexDirection: 'row',
@@ -279,65 +187,157 @@ const styles = StyleSheet.create({
     marginBottom: 25,
   },
   gridItem: {
-    width: (width - 50) / 2,
     marginBottom: 15,
+    width: (width - 50) / 2,
   },
-  categoryCard: {
-    padding: 20,
-    borderRadius: 30,
+  header: {
     alignItems: 'center',
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.05,
-    shadowRadius: 10,
-    elevation: 2,
-  },
-  iconContainer: {
-    width: 60,
-    height: 60,
-    borderRadius: 20,
-    justifyContent: 'center',
-    alignItems: 'center',
-    marginBottom: 12,
-  },
-  categoryName: {
-    fontSize: 14,
-    fontWeight: '600',
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    marginBottom: 25,
   },
   horizontalScroll: {
     marginHorizontal: -20,
     paddingHorizontal: 20,
   },
+  iconContainer: {
+    alignItems: 'center',
+    borderRadius: 20,
+    height: 60,
+    justifyContent: 'center',
+    marginBottom: 12,
+    width: 60,
+  },
+  innerContent: {
+    flex: 1,
+  },
+  orderFooter: {
+    alignItems: 'center',
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+  },
+  orderHeader: {
+    alignItems: 'center',
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    marginBottom: 15,
+  },
+  orderLabel: {
+    fontSize: 15,
+    fontWeight: '600',
+  },
+  orderProgressContainer: {
+    marginBottom: 15,
+  },
+  orderTime: {
+    fontSize: 12,
+  },
+  profileButton: {
+    alignItems: 'center',
+    borderRadius: 24,
+    height: 48,
+    justifyContent: 'center',
+    width: 48,
+  },
+  progressBar: {
+    borderRadius: 3,
+    height: 6,
+    marginBottom: 8,
+  },
+  progressFill: {
+    borderRadius: 3,
+    height: '100%',
+  },
+  progressIcons: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    paddingHorizontal: 2,
+  },
+  scrollContent: {
+    padding: 20,
+    paddingBottom: 100,
+  },
+  searchContainer: {
+    alignItems: 'center',
+    borderRadius: 20,
+    flexDirection: 'row',
+    height: 55,
+    marginBottom: 25,
+    paddingHorizontal: 15,
+  },
+  searchInput: {
+    flex: 1,
+    fontFamily: 'Inter_400Regular',
+    fontSize: 16,
+    marginLeft: 10,
+  },
+  sectionHeader: {
+    alignItems: 'center',
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    marginBottom: 15,
+  },
+  sectionTitle: {
+    fontFamily: 'Outfit_700Bold',
+    fontSize: 18,
+    fontWeight: '700',
+  },
   shopCard: {
-    width: 140,
-    padding: 12,
     borderRadius: 25,
+    elevation: 1,
     marginRight: 15,
+    padding: 12,
     shadowColor: '#000',
     shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.05,
     shadowRadius: 5,
-    elevation: 1,
+    width: 140,
   },
   shopImagePlaceholder: {
-    width: '100%',
-    height: 80,
-    borderRadius: 20,
-    justifyContent: 'center',
     alignItems: 'center',
+    borderRadius: 20,
+    height: 80,
+    justifyContent: 'center',
     marginBottom: 10,
+    width: '100%',
+  },
+  shopMeta: {
+    alignItems: 'center',
+    flexDirection: 'row',
   },
   shopName: {
     fontSize: 14,
     fontWeight: '600',
     marginBottom: 4,
   },
-  shopMeta: {
-    flexDirection: 'row',
-    alignItems: 'center',
-  },
   shopTime: {
     fontSize: 11,
+  },
+  statusBadge: {
+    alignItems: 'center',
+    borderRadius: 12,
+    flexDirection: 'row',
+    paddingHorizontal: 10,
+    paddingVertical: 5,
+  },
+  statusDot: {
+    borderRadius: 3,
+    height: 6,
+    marginRight: 6,
+    width: 6,
+  },
+  statusText: {
+    fontSize: 12,
+    fontWeight: '600',
+  },
+  userName: {
+    fontFamily: 'Outfit_700Bold',
+    fontSize: 24,
+    fontWeight: '700',
+  },
+  viewAll: {
+    fontSize: 14,
+    fontWeight: '600',
   },
 });
 

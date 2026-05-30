@@ -164,10 +164,10 @@ export const ProfileScreen: React.FC = () => {
 
 const styles = StyleSheet.create({
   container: { flex: 1 },
-  scrollContent: { padding: 24, paddingBottom: 50 },
-  logoutBtn: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', padding: 18, borderRadius: 24, borderWidth: 1, borderColor: '#FEE2E2', marginTop: 8, gap: 12 },
+  logoutBtn: { alignItems: 'center', borderColor: '#FEE2E2', borderRadius: 24, borderWidth: 1, flexDirection: 'row', gap: 12, justifyContent: 'center', marginTop: 8, padding: 18 },
   logoutText: { color: '#EF4444', fontSize: 16, fontWeight: '700' },
-  versionText: { textAlign: 'center', color: '#9CA3AF', fontSize: 12, marginTop: 32, fontWeight: '500' },
+  scrollContent: { padding: 24, paddingBottom: 50 },
+  versionText: { color: '#9CA3AF', fontSize: 12, fontWeight: '500', marginTop: 32, textAlign: 'center' },
 });
 
 

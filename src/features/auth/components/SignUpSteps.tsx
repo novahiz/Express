@@ -264,20 +264,20 @@ export const Step2: React.FC<StepProps> = ({
 };
 
 const styles = StyleSheet.create({
-  stepContainer: { width: width - 48 },
-  stepTitle: { fontSize: 24, fontWeight: '800', marginBottom: 8 },
-  stepSub: { fontSize: 15, marginBottom: 30, lineHeight: 22 },
-  formSection: { gap: 16 },
-  inputContainer: { height: 60, borderRadius: 18, borderWidth: 1, flexDirection: 'row', alignItems: 'center', paddingHorizontal: 16, gap: 12 },
-  input: { flex: 1, fontSize: 16, fontWeight: '600' },
-  row: { flexDirection: 'row', gap: 12 },
-  genderRow: { flexDirection: 'row', gap: 12 },
-  genderBtn: { flex: 1, height: 50, borderRadius: 16, borderWidth: 1, justifyContent: 'center', alignItems: 'center' },
-  genderText: { fontSize: 14, fontWeight: '800' },
-  countryPickerTrigger: { flexDirection: 'row', alignItems: 'center', gap: 8, paddingRight: 12, borderRightWidth: 1, borderRightColor: '#E5E7EB', marginRight: 12 },
   callingCode: { fontSize: 15, fontWeight: '800' },
-  infoBox: { marginTop: 10, padding: 12, borderRadius: 12, backgroundColor: 'rgba(0,0,0,0.02)' },
-  infoText: { fontSize: 12, textAlign: 'center' }
+  countryPickerTrigger: { alignItems: 'center', borderRightColor: '#E5E7EB', borderRightWidth: 1, flexDirection: 'row', gap: 8, marginRight: 12, paddingRight: 12 },
+  formSection: { gap: 16 },
+  genderBtn: { alignItems: 'center', borderRadius: 16, borderWidth: 1, flex: 1, height: 50, justifyContent: 'center' },
+  genderRow: { flexDirection: 'row', gap: 12 },
+  genderText: { fontSize: 14, fontWeight: '800' },
+  infoBox: { backgroundColor: 'rgba(0,0,0,0.02)', borderRadius: 12, marginTop: 10, padding: 12 },
+  infoText: { fontSize: 12, textAlign: 'center' },
+  input: { flex: 1, fontSize: 16, fontWeight: '600' },
+  inputContainer: { alignItems: 'center', borderRadius: 18, borderWidth: 1, flexDirection: 'row', gap: 12, height: 60, paddingHorizontal: 16 },
+  row: { flexDirection: 'row', gap: 12 },
+  stepContainer: { width: width - 48 },
+  stepSub: { fontSize: 15, lineHeight: 22, marginBottom: 30 },
+  stepTitle: { fontSize: 24, fontWeight: '800', marginBottom: 8 }
 });
 
 

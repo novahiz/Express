@@ -199,49 +199,29 @@ export const VerificationUI: React.FC<VerificationUIProps> = ({
 };
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    paddingHorizontal: 20,
-  },
-  header: {
-    alignItems: 'center',
-    marginTop: 28,
-    marginBottom: 24,
-  },
   badge: {
-    width: 58,
-    height: 58,
-    borderRadius: 18,
     alignItems: 'center',
+    borderRadius: 18,
+    height: 58,
     justifyContent: 'center',
     marginBottom: 16,
+    width: 58,
   },
-  eyebrow: {
-    fontSize: 13,
+  buttonInner: {
+    alignItems: 'center',
+    flexDirection: 'row',
+    gap: 8,
+  },
+  buttonText: {
+    color: '#FFFFFF',
+    fontSize: 16,
     fontWeight: '800',
-    textTransform: 'uppercase',
-    marginBottom: 8,
-  },
-  title: {
-    fontSize: 30,
-    fontWeight: '900',
-    textAlign: 'center',
-  },
-  subtitle: {
-    marginTop: 10,
-    fontSize: 15,
-    textAlign: 'center',
-    lineHeight: 22,
-    maxWidth: 320,
-  },
-  content: {
-    width: '100%',
   },
   card: {
     borderRadius: 32,
-    padding: 22,
     borderWidth: 1,
     overflow: 'hidden',
+    padding: 22,
     ...Platform.select({
       android: { elevation: 10 },
       ios: {
@@ -252,37 +232,67 @@ const styles = StyleSheet.create({
       },
     }),
   },
+  container: {
+    flex: 1,
+    paddingHorizontal: 20,
+  },
+  content: {
+    width: '100%',
+  },
+  disabledButton: {
+    opacity: 0.55,
+  },
+  disabledResend: {
+    opacity: 0.6,
+  },
   emailPill: {
-    height: 48,
+    alignItems: 'center',
     borderRadius: 16,
     borderWidth: 1,
     flexDirection: 'row',
-    alignItems: 'center',
-    paddingHorizontal: 14,
     gap: 10,
+    height: 48,
+    paddingHorizontal: 14,
   },
   emailText: {
     flex: 1,
     fontSize: 14,
     fontWeight: '700',
   },
+  eyebrow: {
+    fontSize: 13,
+    fontWeight: '800',
+    marginBottom: 8,
+    textTransform: 'uppercase',
+  },
+  header: {
+    alignItems: 'center',
+    marginBottom: 24,
+    marginTop: 28,
+  },
+  helpText: {
+    fontSize: 13,
+    lineHeight: 19,
+    marginTop: 18,
+    textAlign: 'center',
+  },
   infoBand: {
-    marginTop: 16,
+    alignItems: 'stretch',
     borderRadius: 20,
     borderWidth: 1,
     flexDirection: 'row',
-    alignItems: 'stretch',
+    marginTop: 16,
     paddingVertical: 10,
   },
   infoCell: {
-    flex: 1,
     alignItems: 'center',
-    justifyContent: 'center',
+    flex: 1,
     gap: 3,
+    justifyContent: 'center',
   },
   infoDivider: {
-    width: 1,
     marginVertical: 8,
+    width: 1,
   },
   infoLabel: {
     fontSize: 12,
@@ -293,61 +303,51 @@ const styles = StyleSheet.create({
     fontSize: 15,
     fontWeight: '800',
   },
-  otpContainer: {
-    flexDirection: 'row',
-    justifyContent: 'center',
-    gap: 8,
-    marginTop: 24,
-  },
   otpBox: {
-    height: 58,
     borderRadius: 16,
     borderWidth: 1.5,
-    textAlign: 'center',
     fontSize: 22,
     fontWeight: '900',
-  },
-  helpText: {
-    marginTop: 18,
-    fontSize: 13,
-    lineHeight: 19,
+    height: 58,
     textAlign: 'center',
   },
-  verifyButton: {
-    marginTop: 22,
-    height: 58,
-    borderRadius: 18,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  disabledButton: {
-    opacity: 0.55,
-  },
-  buttonInner: {
+  otpContainer: {
     flexDirection: 'row',
-    alignItems: 'center',
     gap: 8,
-  },
-  buttonText: {
-    color: '#FFFFFF',
-    fontSize: 16,
-    fontWeight: '800',
+    justifyContent: 'center',
+    marginTop: 24,
   },
   resendButton: {
-    marginTop: 12,
-    height: 52,
+    alignItems: 'center',
     borderRadius: 16,
     borderWidth: 1,
     flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
     gap: 8,
-  },
-  disabledResend: {
-    opacity: 0.6,
+    height: 52,
+    justifyContent: 'center',
+    marginTop: 12,
   },
   resendText: {
     fontSize: 14,
     fontWeight: '800',
+  },
+  subtitle: {
+    fontSize: 15,
+    lineHeight: 22,
+    marginTop: 10,
+    maxWidth: 320,
+    textAlign: 'center',
+  },
+  title: {
+    fontSize: 30,
+    fontWeight: '900',
+    textAlign: 'center',
+  },
+  verifyButton: {
+    alignItems: 'center',
+    borderRadius: 18,
+    height: 58,
+    justifyContent: 'center',
+    marginTop: 22,
   },
 });

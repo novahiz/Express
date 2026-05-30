@@ -247,87 +247,52 @@ export const OrderDetailsScreen: React.FC = () => {
 };
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-  },
-  header: {
-    flexDirection: 'row',
+  actionBtn: {
     alignItems: 'center',
-    justifyContent: 'space-between',
-    paddingHorizontal: 20,
-    paddingVertical: 10,
+    borderRadius: 22,
+    height: 44,
+    justifyContent: 'center',
+    width: 44,
   },
   backButton: {
     padding: 4,
   },
-  headerTitle: {
-    fontSize: 18,
+  cancelBtn: {
+    alignItems: 'center',
+    borderRadius: 20,
+    borderWidth: 1,
+    marginBottom: 20,
+    padding: 18,
+  },
+  cancelBtnText: {
+    fontSize: 14,
     fontWeight: '700' as any,
   },
-  headerIcon: {
-    padding: 4,
-  },
-  scrollContent: {
-    padding: 24,
-    paddingBottom: 40,
-  },
-  mapPlaceholder: {
-    height: 200,
-    borderRadius: 24,
-    marginBottom: 20,
-    overflow: 'hidden',
-  },
-  mapInner: {
+  container: {
     flex: 1,
-    justifyContent: 'center',
-    alignItems: 'center',
   },
-  mapText: {
-    marginTop: 10,
-    fontWeight: '600' as any,
-    fontSize: 14,
+  courierActions: {
+    flexDirection: 'row',
+    gap: 10,
   },
-  courierPin: {
-    position: 'absolute',
-    width: 30,
-    height: 30,
-  },
-  ping: {
-    position: 'absolute',
-    width: 60,
-    height: 60,
-    borderRadius: 30,
-    top: -15,
-    left: -15,
-    opacity: 0.2,
-  },
-  pinCircle: {
-    width: 30,
-    height: 30,
-    borderRadius: 15,
-    justifyContent: 'center',
-    alignItems: 'center',
-    borderWidth: 2,
-    borderColor: '#FFF',
+  courierAvatar: {
+    borderRadius: 26,
+    height: 52,
+    width: 52,
   },
   courierCard: {
-    flexDirection: 'row',
     alignItems: 'center',
-    padding: 16,
-    borderRadius: 24,
-    marginBottom: 30,
-    borderWidth: 1,
     borderColor: '#F3F4F6',
+    borderRadius: 24,
+    borderWidth: 1,
+    elevation: 3,
+    flexDirection: 'row',
+    marginBottom: 30,
+    padding: 16,
     shadowColor: '#000',
     shadowOffset: { width: 0, height: 4 },
     shadowOpacity: 0.05,
     shadowRadius: 10,
-    elevation: 3,
-  },
-  courierAvatar: {
-    width: 52,
-    height: 52,
-    borderRadius: 26,
   },
   courierInfo: {
     flex: 1,
@@ -337,25 +302,97 @@ const styles = StyleSheet.create({
     fontSize: 16,
     fontWeight: '700' as any,
   },
-  ratingRow: {
-    flexDirection: 'row',
+  courierPin: {
+    height: 30,
+    position: 'absolute',
+    width: 30,
+  },
+  divider: {
+    height: 1,
+    marginVertical: 15,
+  },
+  header: {
     alignItems: 'center',
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    paddingHorizontal: 20,
+    paddingVertical: 10,
+  },
+  headerIcon: {
+    padding: 4,
+  },
+  headerTitle: {
+    fontSize: 18,
+    fontWeight: '700' as any,
+  },
+  infoCard: {
+    borderRadius: 24,
+    marginBottom: 30,
+    padding: 24,
+  },
+  infoLabel: {
+    fontSize: 11,
+    fontWeight: '700' as any,
+    marginBottom: 2,
+  },
+  infoRow: {
+    alignItems: 'center',
+    flexDirection: 'row',
+  },
+  infoTextGroup: {
+    flex: 1,
+    marginLeft: 15,
+  },
+  infoValue: {
+    fontSize: 14,
+    fontWeight: '600' as any,
+  },
+  mapInner: {
+    alignItems: 'center',
+    flex: 1,
+    justifyContent: 'center',
+  },
+  mapPlaceholder: {
+    borderRadius: 24,
+    height: 200,
+    marginBottom: 20,
+    overflow: 'hidden',
+  },
+  mapText: {
+    fontSize: 14,
+    fontWeight: '600' as any,
+    marginTop: 10,
+  },
+  pinCircle: {
+    alignItems: 'center',
+    borderColor: '#FFF',
+    borderRadius: 15,
+    borderWidth: 2,
+    height: 30,
+    justifyContent: 'center',
+    width: 30,
+  },
+  ping: {
+    borderRadius: 30,
+    height: 60,
+    left: -15,
+    opacity: 0.2,
+    position: 'absolute',
+    top: -15,
+    width: 60,
+  },
+  ratingRow: {
+    alignItems: 'center',
+    flexDirection: 'row',
     marginTop: 4,
   },
   ratingText: {
     fontSize: 12,
     marginLeft: 6,
   },
-  courierActions: {
-    flexDirection: 'row',
-    gap: 10,
-  },
-  actionBtn: {
-    width: 44,
-    height: 44,
-    borderRadius: 22,
-    justifyContent: 'center',
-    alignItems: 'center',
+  scrollContent: {
+    padding: 24,
+    paddingBottom: 40,
   },
   section: {
     marginBottom: 30,
@@ -365,35 +402,6 @@ const styles = StyleSheet.create({
     fontWeight: '800' as any,
     marginBottom: 20,
   },
-  timeline: {
-    paddingLeft: 5,
-  },
-  timelineItem: {
-    flexDirection: 'row',
-    alignItems: 'flex-start',
-    marginBottom: 10,
-  },
-  timelineLeft: {
-    alignItems: 'center',
-    width: 30,
-  },
-  timelineDot: {
-    width: 20,
-    height: 20,
-    borderRadius: 10,
-    justifyContent: 'center',
-    alignItems: 'center',
-    zIndex: 1,
-  },
-  timelineLine: {
-    width: 2,
-    height: 40,
-    marginTop: -5,
-  },
-  timelineContent: {
-    flex: 1,
-    marginLeft: 15,
-  },
   stepLabel: {
     fontSize: 15,
   },
@@ -401,42 +409,34 @@ const styles = StyleSheet.create({
     fontSize: 12,
     marginTop: 4,
   },
-  infoCard: {
-    padding: 24,
-    borderRadius: 24,
-    marginBottom: 30,
+  timeline: {
+    paddingLeft: 5,
   },
-  infoRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-  },
-  infoTextGroup: {
-    marginLeft: 15,
+  timelineContent: {
     flex: 1,
+    marginLeft: 15,
   },
-  infoLabel: {
-    fontSize: 11,
-    fontWeight: '700' as any,
-    marginBottom: 2,
-  },
-  infoValue: {
-    fontSize: 14,
-    fontWeight: '600' as any,
-  },
-  divider: {
-    height: 1,
-    marginVertical: 15,
-  },
-  cancelBtn: {
-    padding: 18,
-    borderRadius: 20,
-    borderWidth: 1,
+  timelineDot: {
     alignItems: 'center',
-    marginBottom: 20,
+    borderRadius: 10,
+    height: 20,
+    justifyContent: 'center',
+    width: 20,
+    zIndex: 1,
   },
-  cancelBtnText: {
-    fontSize: 14,
-    fontWeight: '700' as any,
+  timelineItem: {
+    alignItems: 'flex-start',
+    flexDirection: 'row',
+    marginBottom: 10,
+  },
+  timelineLeft: {
+    alignItems: 'center',
+    width: 30,
+  },
+  timelineLine: {
+    height: 40,
+    marginTop: -5,
+    width: 2,
   },
 });
 

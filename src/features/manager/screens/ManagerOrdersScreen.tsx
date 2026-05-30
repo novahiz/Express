@@ -228,66 +228,110 @@ export const ManagerOrdersScreen: React.FC = () => {
 };
 
 const styles = StyleSheet.create({
+  agentInfo: {
+    alignItems: 'center',
+    flexDirection: 'row',
+    gap: 8,
+  },
+  agentText: {
+    fontSize: 11,
+    fontWeight: '600',
+  },
+  backBtn: {
+    alignItems: 'center',
+    borderRadius: 12,
+    height: 40,
+    justifyContent: 'center',
+    width: 40,
+  },
+  cardBody: {
+    gap: 10,
+  },
+  cardFooter: {
+    alignItems: 'center',
+    borderTopWidth: 1,
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    marginTop: 15,
+    paddingTop: 12,
+  },
+  cardHeader: {
+    alignItems: 'center',
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    marginBottom: 12,
+  },
+  clientAvatar: {
+    alignItems: 'center',
+    backgroundColor: '#34C75920',
+    borderRadius: 12,
+    height: 24,
+    justifyContent: 'center',
+    width: 24,
+  },
+  clientInitial: {
+    color: '#34C759',
+    fontSize: 12,
+    fontWeight: '900',
+  },
+  clientName: {
+    fontSize: 13,
+    fontWeight: '700',
+  },
+  clientRow: {
+    alignItems: 'center',
+    flexDirection: 'row',
+    gap: 10,
+    marginTop: 5,
+  },
   container: {
     flex: 1,
   },
-  header: {
-    flexDirection: 'row',
+  emptyContainer: {
     alignItems: 'center',
-    justifyContent: 'space-between',
-    paddingHorizontal: 20,
-    paddingVertical: 15,
+    gap: 15,
+    padding: 60,
   },
-  backBtn: {
-    width: 40,
-    height: 40,
-    borderRadius: 12,
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-  title: {
-    fontSize: 18,
-    fontWeight: '900',
-    letterSpacing: -0.5,
-  },
-  placeholder: {
-    width: 40,
-  },
-  searchContainer: {
-    paddingHorizontal: 20,
-    marginBottom: 15,
-  },
-  searchBar: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    paddingHorizontal: 15,
-    height: 50,
-    borderRadius: 16,
-    borderWidth: 1,
-    overflow: 'hidden',
-  },
-  searchInput: {
-    flex: 1,
-    marginLeft: 10,
+  emptyText: {
     fontSize: 15,
     fontWeight: '600',
+  },
+  filterChip: {
+    borderRadius: 12,
+    borderWidth: 1,
+    paddingHorizontal: 16,
+    paddingVertical: 8,
+  },
+  filterChipText: {
+    fontSize: 13,
+    fontWeight: '700',
   },
   filterContainer: {
     marginBottom: 20,
   },
   filterScroll: {
-    paddingHorizontal: 20,
     gap: 10,
+    paddingHorizontal: 20,
   },
-  filterChip: {
-    paddingHorizontal: 16,
-    paddingVertical: 8,
-    borderRadius: 12,
-    borderWidth: 1,
+  flex: {
+    flex: 1,
   },
-  filterChipText: {
-    fontSize: 13,
-    fontWeight: '700',
+  header: {
+    alignItems: 'center',
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    paddingHorizontal: 20,
+    paddingVertical: 15,
+  },
+  infoRow: {
+    alignItems: 'center',
+    flexDirection: 'row',
+    gap: 8,
+  },
+  infoText: {
+    flex: 1,
+    fontSize: 12,
+    fontWeight: '600',
   },
   listContent: {
     padding: 20,
@@ -295,103 +339,59 @@ const styles = StyleSheet.create({
   },
   orderCard: {
     borderRadius: 24,
-    padding: 16,
-    marginBottom: 16,
     borderWidth: 1,
+    marginBottom: 16,
     overflow: 'hidden',
-  },
-  cardHeader: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    marginBottom: 12,
-  },
-  orderIdGroup: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 6,
+    padding: 16,
   },
   orderId: {
     fontSize: 13,
     fontWeight: '900',
   },
-  statusBadge: {
-    paddingHorizontal: 8,
-    paddingVertical: 4,
-    borderRadius: 8,
-  },
-  statusText: {
-    fontSize: 10,
-    fontWeight: '900',
-  },
-  cardBody: {
-    gap: 10,
-  },
-  infoRow: {
+  orderIdGroup: {
+    alignItems: 'center',
     flexDirection: 'row',
-    alignItems: 'center',
-    gap: 8,
+    gap: 6,
   },
-  infoText: {
-    fontSize: 12,
-    fontWeight: '600',
-    flex: 1,
-  },
-  clientRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    marginTop: 5,
-    gap: 10,
-  },
-  clientAvatar: {
-    width: 24,
-    height: 24,
-    borderRadius: 12,
-    backgroundColor: '#34C75920',
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-  clientInitial: {
-    fontSize: 12,
-    fontWeight: '900',
-    color: '#34C759',
-  },
-  clientName: {
-    fontSize: 13,
-    fontWeight: '700',
+  placeholder: {
+    width: 40,
   },
   price: {
     fontSize: 15,
     fontWeight: '900',
   },
-  flex: {
+  searchBar: {
+    alignItems: 'center',
+    borderRadius: 16,
+    borderWidth: 1,
+    flexDirection: 'row',
+    height: 50,
+    overflow: 'hidden',
+    paddingHorizontal: 15,
+  },
+  searchContainer: {
+    marginBottom: 15,
+    paddingHorizontal: 20,
+  },
+  searchInput: {
     flex: 1,
-  },
-  cardFooter: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    marginTop: 15,
-    paddingTop: 12,
-    borderTopWidth: 1,
-  },
-  agentInfo: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 8,
-  },
-  agentText: {
-    fontSize: 11,
-    fontWeight: '600',
-  },
-  emptyContainer: {
-    padding: 60,
-    alignItems: 'center',
-    gap: 15,
-  },
-  emptyText: {
     fontSize: 15,
     fontWeight: '600',
+    marginLeft: 10,
+  },
+  statusBadge: {
+    borderRadius: 8,
+    paddingHorizontal: 8,
+    paddingVertical: 4,
+  },
+  statusText: {
+    fontSize: 10,
+    fontWeight: '900',
+  },
+  title: {
+    fontSize: 18,
+    fontWeight: '900',
+    letterSpacing: -0.5,
   },
 });
 

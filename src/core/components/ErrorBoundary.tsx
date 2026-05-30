@@ -66,40 +66,12 @@ export default function ErrorBoundaryWithTheme(props: Props) {
 }
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-  },
-  content: {
-    flex: 1,
-    justifyContent: 'center',
-    alignItems: 'center',
-    padding: 30
-  },
-  iconContainer: {
-    marginBottom: 24,
-    backgroundColor: '#FF3B3015',
-    padding: 20,
-    borderRadius: 32
-  },
-  title: {
-    fontSize: 22,
-    fontWeight: '800',
-    textAlign: 'center',
-    marginBottom: 12
-  },
-  subtitle: {
-    fontSize: 16,
-    color: '#6B7280',
-    textAlign: 'center',
-    lineHeight: 24,
-    marginBottom: 32
-  },
   button: {
-    flexDirection: 'row',
-    paddingVertical: 16,
-    paddingHorizontal: 24,
+    alignItems: 'center',
     borderRadius: 16,
-    alignItems: 'center'
+    flexDirection: 'row',
+    paddingHorizontal: 24,
+    paddingVertical: 16
   },
   buttonIcon: {
     marginRight: 10
@@ -108,5 +80,33 @@ const styles = StyleSheet.create({
     color: '#FFF',
     fontSize: 16,
     fontWeight: '700'
+  },
+  container: {
+    flex: 1,
+  },
+  content: {
+    alignItems: 'center',
+    flex: 1,
+    justifyContent: 'center',
+    padding: 30
+  },
+  iconContainer: {
+    backgroundColor: '#FF3B3015',
+    borderRadius: 32,
+    marginBottom: 24,
+    padding: 20
+  },
+  subtitle: {
+    color: '#6B7280',
+    fontSize: 16,
+    lineHeight: 24,
+    marginBottom: 32,
+    textAlign: 'center'
+  },
+  title: {
+    fontSize: 22,
+    fontWeight: '800',
+    marginBottom: 12,
+    textAlign: 'center'
   }
 });

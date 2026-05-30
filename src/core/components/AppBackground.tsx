@@ -2,8 +2,8 @@ import React, { useEffect } from 'react';
 import { StyleSheet, View, Dimensions, Platform, ImageBackground } from 'react-native';
 
 const appBgStyles = StyleSheet.create({
-  container: { ...StyleSheet.absoluteFillObject, overflow: 'hidden' },
   blob: { position: 'absolute' },
+  container: { ...StyleSheet.absoluteFillObject, overflow: 'hidden' },
   floatingIcon: { position: 'absolute' },
 });
 import Animated, { 

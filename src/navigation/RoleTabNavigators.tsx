@@ -251,11 +251,11 @@ export const AdminTabs = () => {
 
 const styles = StyleSheet.create({
   tabBar: {
-    position: 'absolute',
+    backgroundColor: 'transparent',
     borderTopWidth: 0,
     elevation: 0,
     height: Platform.OS === 'ios' ? 88 : 68,
     paddingBottom: Platform.OS === 'ios' ? 28 : 12,
-    backgroundColor: 'transparent',
+    position: 'absolute',
   },
 });

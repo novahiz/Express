@@ -106,7 +106,7 @@ export default function LiveBackground({ color = 'rgba(255,255,255,0.1)' }: Live
 
 const styles = StyleSheet.create({
   blob: {
-    position: 'absolute',
     opacity: 0.6,
+    position: 'absolute',
   },
 });

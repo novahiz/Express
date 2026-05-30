@@ -218,69 +218,90 @@ export const LivreurChatDetailScreen: React.FC = () => {
 };
 
 const styles = StyleSheet.create({
+  attachBtn: {
+    alignItems: 'center',
+    borderRadius: 22,
+    height: 44,
+    justifyContent: 'center',
+    width: 44,
+  },
+  backBtn: {
+    alignItems: 'center',
+    borderRadius: 14,
+    height: 44,
+    justifyContent: 'center',
+    width: 44,
+  },
   container: {
     flex: 1,
   },
   header: {
-    flexDirection: 'row',
     alignItems: 'center',
+    borderBottomColor: 'rgba(155,161,166,0.05)',
+    borderBottomWidth: 1,
+    flexDirection: 'row',
     paddingHorizontal: 20,
     paddingVertical: 12,
-    borderBottomWidth: 1,
-    borderBottomColor: 'rgba(155,161,166,0.05)',
-  },
-  backBtn: {
-    width: 44,
-    height: 44,
-    borderRadius: 14,
-    justifyContent: 'center',
-    alignItems: 'center',
   },
   headerInfo: {
     flex: 1,
     marginLeft: 16,
-  },
-  headerTitle: {
-    fontSize: 17,
-    fontWeight: '900',
-    letterSpacing: -0.3,
-  },
-  statusRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    marginTop: 2,
-  },
-  onlineDot: {
-    width: 6,
-    height: 6,
-    borderRadius: 3,
-    backgroundColor: '#34C759',
-    marginRight: 6,
   },
   headerSub: {
     fontSize: 12,
     fontWeight: '700',
     opacity: 0.8,
   },
+  headerTitle: {
+    fontSize: 17,
+    fontWeight: '900',
+    letterSpacing: -0.3,
+  },
+  input: {
+    fontSize: 15,
+    fontWeight: '600',
+    paddingVertical: 10,
+  },
+  inputContainer: {
+    alignItems: 'flex-end',
+    borderTopWidth: 1,
+    flexDirection: 'row',
+    gap: 12,
+    paddingHorizontal: 16,
+    paddingVertical: 12,
+  },
+  inputWrapper: {
+    borderRadius: 22,
+    flex: 1,
+    justifyContent: 'center',
+    maxHeight: 120,
+    paddingHorizontal: 16,
+  },
   listContent: {
     padding: 20,
     paddingBottom: 30,
   },
+  messageBubble: {
+    borderRadius: 24,
+    maxWidth: width * 0.75,
+    paddingHorizontal: 16,
+    paddingVertical: 12,
+  },
+  messageFooter: {
+    alignItems: 'center',
+    flexDirection: 'row',
+    gap: 4,
+    justifyContent: 'flex-end',
+    marginTop: 4,
+  },
+  messageText: {
+    fontSize: 15,
+    fontWeight: '600',
+    lineHeight: 20,
+  },
   messageWrapper: {
     marginBottom: 16,
     width: '100%',
-  },
-  myMessageWrapper: {
-    alignItems: 'flex-end',
-  },
-  otherMessageWrapper: {
-    alignItems: 'flex-start',
-  },
-  messageBubble: {
-    paddingVertical: 12,
-    paddingHorizontal: 16,
-    maxWidth: width * 0.75,
-    borderRadius: 24,
   },
   myBubble: {
     borderBottomRightRadius: 4,
@@ -290,61 +311,40 @@ const styles = StyleSheet.create({
     shadowOpacity: 0.1,
     shadowRadius: 4,
   },
+  myMessageWrapper: {
+    alignItems: 'flex-end',
+  },
+  onlineDot: {
+    backgroundColor: '#34C759',
+    borderRadius: 3,
+    height: 6,
+    marginRight: 6,
+    width: 6,
+  },
   otherBubble: {
     borderBottomLeftRadius: 4,
   },
-  messageText: {
-    fontSize: 15,
-    fontWeight: '600',
-    lineHeight: 20,
+  otherMessageWrapper: {
+    alignItems: 'flex-start',
   },
-  messageFooter: {
-    flexDirection: 'row',
+  sendBtn: {
     alignItems: 'center',
-    justifyContent: 'flex-end',
-    marginTop: 4,
-    gap: 4,
-  },
-  timeText: {
-    fontSize: 10,
-    fontWeight: '700',
+    borderRadius: 22,
+    height: 44,
+    justifyContent: 'center',
+    width: 44,
   },
   statusIcon: {
     marginLeft: 2,
   },
-  inputContainer: {
+  statusRow: {
+    alignItems: 'center',
     flexDirection: 'row',
-    alignItems: 'flex-end',
-    paddingHorizontal: 16,
-    paddingVertical: 12,
-    borderTopWidth: 1,
-    gap: 12,
+    marginTop: 2,
   },
-  attachBtn: {
-    width: 44,
-    height: 44,
-    borderRadius: 22,
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-  inputWrapper: {
-    flex: 1,
-    borderRadius: 22,
-    paddingHorizontal: 16,
-    maxHeight: 120,
-    justifyContent: 'center',
-  },
-  input: {
-    fontSize: 15,
-    fontWeight: '600',
-    paddingVertical: 10,
-  },
-  sendBtn: {
-    width: 44,
-    height: 44,
-    borderRadius: 22,
-    justifyContent: 'center',
-    alignItems: 'center',
+  timeText: {
+    fontSize: 10,
+    fontWeight: '700',
   },
 });
 

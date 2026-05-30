@@ -93,35 +93,35 @@ export const NewOrderScreen: React.FC = () => {
 };
 
 const styles = StyleSheet.create({
+  backBtn: { alignItems: 'center', borderRadius: 22, height: 44, justifyContent: 'center', width: 44 },
   container: { flex: 1 },
+  footer: { gap: 16, marginTop: 40 },
   header: { 
-    flexDirection: 'row', 
     alignItems: 'center', 
+    flexDirection: 'row', 
     justifyContent: 'space-between', 
+    paddingBottom: 20, 
     paddingHorizontal: 24, 
-    paddingTop: 12, 
-    paddingBottom: 20 
+    paddingTop: 12 
   },
   headerTitle: { fontSize: 18, fontWeight: '800' },
-  backBtn: { width: 44, height: 44, borderRadius: 22, justifyContent: 'center', alignItems: 'center' },
-  progressBar: { flexDirection: 'row', height: 4, gap: 4, paddingHorizontal: 24, marginBottom: 24 },
-  progressSegment: { flex: 1, borderRadius: 2 },
-  scrollContent: { paddingHorizontal: 24, paddingTop: 10, paddingBottom: 40 },
-  footer: { marginTop: 40, gap: 16 },
   nextBtn: { 
-    height: 64, 
-    borderRadius: 24, 
-    flexDirection: 'row', 
     alignItems: 'center', 
-    justifyContent: 'center', 
-    gap: 12,
-    elevation: 4,
+    borderRadius: 24, 
+    elevation: 4, 
+    flexDirection: 'row', 
+    gap: 12, 
+    height: 64,
+    justifyContent: 'center',
     shadowColor: '#000',
     shadowOffset: { width: 0, height: 4 },
     shadowOpacity: 0.1,
     shadowRadius: 8
   },
   nextBtnText: { color: '#FFF', fontSize: 17, fontWeight: '800' },
-  stepIndicator: { textAlign: 'center', fontSize: 13, fontWeight: '600' }
+  progressBar: { flexDirection: 'row', gap: 4, height: 4, marginBottom: 24, paddingHorizontal: 24 },
+  progressSegment: { borderRadius: 2, flex: 1 },
+  scrollContent: { paddingBottom: 40, paddingHorizontal: 24, paddingTop: 10 },
+  stepIndicator: { fontSize: 13, fontWeight: '600', textAlign: 'center' }
 });
 

@@ -98,25 +98,25 @@ export const Button: React.FC<ButtonProps> = ({
 
 const styles = StyleSheet.create({
   button: {
-    flexDirection: 'row',
     alignItems: 'center',
-    justifyContent: 'center',
     borderRadius: Spacing.borderRadius.md,
+    flexDirection: 'row',
+    justifyContent: 'center',
+  },
+  lg: {
+    paddingHorizontal: 32,
+    paddingVertical: 18,
+  },
+  md: {
+    paddingHorizontal: 24,
+    paddingVertical: 14,
+  },
+  sm: {
+    paddingHorizontal: 16,
+    paddingVertical: 8,
   },
   text: {
     fontSize: Typography.sizes.md,
     fontWeight: Typography.weights.semibold as any,
-  },
-  sm: {
-    paddingVertical: 8,
-    paddingHorizontal: 16,
-  },
-  md: {
-    paddingVertical: 14,
-    paddingHorizontal: 24,
-  },
-  lg: {
-    paddingVertical: 18,
-    paddingHorizontal: 32,
   },
 });

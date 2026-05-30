@@ -200,6 +200,15 @@ export const VerificationScreen: React.FC = () => {
 };
 
 const styles = StyleSheet.create({
+  backButton: {
+    alignItems: 'center',
+    borderRadius: 14,
+    height: 44,
+    justifyContent: 'center',
+    marginLeft: 20,
+    marginTop: 10,
+    width: 44,
+  },
   container: {
     flex: 1,
   },
@@ -209,14 +218,5 @@ const styles = StyleSheet.create({
   scrollContent: {
     flexGrow: 1,
     paddingBottom: 40,
-  },
-  backButton: {
-    width: 44,
-    height: 44,
-    borderRadius: 14,
-    justifyContent: 'center',
-    alignItems: 'center',
-    marginLeft: 20,
-    marginTop: 10,
   }
 });

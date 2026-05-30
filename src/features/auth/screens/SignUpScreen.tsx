@@ -163,34 +163,34 @@ export function SignUpScreen() {
 }
 
 const styles = StyleSheet.create({
+  backBtn: { alignItems: 'center', borderRadius: 22, height: 44, justifyContent: 'center', width: 44 },
   container: { flex: 1 },
+  footer: { gap: 16, marginTop: 40 },
+  footerInfo: { fontSize: 13, fontWeight: '600', textAlign: 'center' },
   header: { 
-    flexDirection: 'row', 
     alignItems: 'center', 
+    flexDirection: 'row', 
     justifyContent: 'space-between', 
+    paddingBottom: 20, 
     paddingHorizontal: 24, 
-    paddingTop: 12, 
-    paddingBottom: 20 
+    paddingTop: 12 
   },
-  backBtn: { width: 44, height: 44, borderRadius: 22, justifyContent: 'center', alignItems: 'center' },
-  progressContainer: { flexDirection: 'row', gap: 8 },
-  progressDot: { height: 6, width: 6, borderRadius: 3 },
-  scrollContent: { flexGrow: 1, justifyContent: 'center', paddingHorizontal: 24, paddingTop: 10, paddingBottom: 40 },
-  footer: { marginTop: 40, gap: 16 },
   nextBtn: { 
-    height: 64, 
-    borderRadius: 24, 
-    flexDirection: 'row', 
     alignItems: 'center', 
-    justifyContent: 'center', 
-    gap: 12,
+    borderRadius: 24, 
+    elevation: 4, 
+    flexDirection: 'row', 
+    gap: 12, 
+    height: 64,
+    justifyContent: 'center',
     shadowColor: '#000',
     shadowOffset: { width: 0, height: 4 },
     shadowOpacity: 0.1,
-    shadowRadius: 8,
-    elevation: 4
+    shadowRadius: 8
   },
   nextBtnText: { color: '#FFF', fontSize: 17, fontWeight: '800' },
-  footerInfo: { textAlign: 'center', fontSize: 13, fontWeight: '600' }
+  progressContainer: { flexDirection: 'row', gap: 8 },
+  progressDot: { borderRadius: 3, height: 6, width: 6 },
+  scrollContent: { flexGrow: 1, justifyContent: 'center', paddingBottom: 40, paddingHorizontal: 24, paddingTop: 10 }
 });
 

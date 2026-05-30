@@ -80,36 +80,36 @@ export default function BiometricGuard({ children }: { children: React.ReactNode
 }
 
 const styles = StyleSheet.create({
+  button: {
+    borderRadius: 16,
+    marginTop: 8,
+    minWidth: 160,
+    paddingHorizontal: 20,
+    paddingVertical: 14,
+  },
+  buttonText: {
+    color: '#FFFFFF',
+    fontWeight: '800',
+    textAlign: 'center',
+  },
+  card: {
+    alignItems: 'center',
+    borderRadius: 24,
+    borderWidth: 1,
+    gap: 12,
+    padding: 24,
+  },
   container: {
     flex: 1,
     justifyContent: 'center',
     padding: 24,
   },
-  card: {
-    borderWidth: 1,
-    borderRadius: 24,
-    padding: 24,
-    alignItems: 'center',
-    gap: 12,
-  },
-  title: {
-    fontSize: 20,
-    fontWeight: '800',
-  },
   description: {
     fontSize: 14,
     textAlign: 'center',
   },
-  button: {
-    minWidth: 160,
-    paddingHorizontal: 20,
-    paddingVertical: 14,
-    borderRadius: 16,
-    marginTop: 8,
-  },
-  buttonText: {
-    color: '#FFFFFF',
-    textAlign: 'center',
+  title: {
+    fontSize: 20,
     fontWeight: '800',
   },
 });

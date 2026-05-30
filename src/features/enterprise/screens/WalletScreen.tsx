@@ -209,67 +209,44 @@ export const EnterpriseWalletScreen: React.FC = () => {
 };
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-  },
-  safeArea: {
-    flex: 1,
-  },
-  header: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    paddingHorizontal: 20,
-    paddingVertical: 15,
-  },
-  title: {
-    fontSize: 28,
-    fontWeight: '900',
-    letterSpacing: -1,
-  },
-  subtitle: {
-    fontSize: 14,
-    fontWeight: '700',
-    marginTop: 2,
-  },
-  paymentMethodBtn: {
-    width: 48,
-    height: 48,
-    borderRadius: 16,
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-  scrollContent: {
-    padding: 20,
-    paddingBottom: 100,
-  },
   balanceCard: {
     borderRadius: 32,
-    padding: 24,
+    elevation: 8,
     marginBottom: 24,
+    padding: 24,
     shadowColor: '#EA580C',
     shadowOffset: { width: 0, height: 12 },
     shadowOpacity: 0.3,
     shadowRadius: 20,
-    elevation: 8,
   },
   balanceHeader: {
+    alignItems: 'center',
     flexDirection: 'row',
     justifyContent: 'space-between',
-    alignItems: 'center',
     marginBottom: 16,
-  },
-  balanceLabelRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 8,
   },
   balanceLabel: {
     color: 'rgba(255,255,255,0.8)',
     fontSize: 13,
     fontWeight: '800',
-    textTransform: 'uppercase',
     letterSpacing: 0.5,
+    textTransform: 'uppercase',
+  },
+  balanceLabelRow: {
+    alignItems: 'center',
+    flexDirection: 'row',
+    gap: 8,
+  },
+  balanceStatItem: {
+    flex: 1,
+  },
+  balanceStats: {
+    alignItems: 'center',
+    backgroundColor: 'rgba(0,0,0,0.15)',
+    borderRadius: 20,
+    flexDirection: 'row',
+    marginBottom: 24,
+    padding: 16,
   },
   balanceValue: {
     color: '#FFF',
@@ -278,30 +255,145 @@ const styles = StyleSheet.create({
     letterSpacing: -0.5,
     marginBottom: 20,
   },
-  penaltyChip: {
+  bold: {
+    fontWeight: '900',
+  },
+  container: {
+    flex: 1,
+  },
+  currency: {
+    fontSize: 10,
+    fontWeight: '700',
+    opacity: 0.6,
+  },
+  emptyState: {
+    alignItems: 'center',
+    gap: 16,
+    padding: 40,
+  },
+  emptyText: {
+    fontSize: 14,
+    fontWeight: '700',
+  },
+  header: {
+    alignItems: 'center',
     flexDirection: 'row',
+    justifyContent: 'space-between',
+    paddingHorizontal: 20,
+    paddingVertical: 15,
+  },
+  infoBanner: {
+    alignItems: 'flex-start',
+    borderColor: 'rgba(234, 88, 12, 0.1)',
+    borderRadius: 24,
+    borderWidth: 1,
+    flexDirection: 'row',
+    gap: 14,
+    marginBottom: 32,
+    padding: 18,
+  },
+  infoDescription: {
+    flex: 1,
+    fontSize: 13,
+    fontWeight: '600',
+    lineHeight: 20,
+  },
+  invoiceAmountContainer: {
+    alignItems: 'flex-end',
+    marginRight: 12,
+  },
+  invoiceAmountValue: {
+    fontSize: 16,
+    fontWeight: '900',
+  },
+  invoiceDate: {
+    fontSize: 12,
+    fontWeight: '600',
+    marginTop: 4,
+  },
+  invoiceItem: {
+    alignItems: 'center',
+    borderRadius: 28,
+    borderWidth: 1,
+    flexDirection: 'row',
+    marginBottom: 12,
+    padding: 18,
+  },
+  invoiceMain: {
+    flex: 1,
+  },
+  invoiceNumber: {
+    fontSize: 15,
+    fontWeight: '800',
+  },
+  invoiceStatusLabel: {
+    fontSize: 11,
+    fontWeight: '800',
+    marginTop: 4,
+  },
+  listHeader: {
+    marginBottom: 16,
+  },
+  listTitle: {
+    fontSize: 18,
+    fontWeight: '900',
+  },
+  paidBadge: {
+    alignItems: 'center',
+    backgroundColor: 'rgba(16, 185, 129, 0.1)',
+    borderRadius: 8,
+    flexDirection: 'row',
+    gap: 4,
+    marginTop: 6,
+    paddingHorizontal: 8,
+    paddingVertical: 4,
+  },
+  paidText: {
+    color: '#10B981',
+    fontSize: 10,
+    fontWeight: '900',
+  },
+  payNowBtn: {
+    alignItems: 'center',
+    backgroundColor: '#FFF',
+    borderRadius: 18,
+    flexDirection: 'row',
+    gap: 10,
+    height: 56,
+    justifyContent: 'center',
+  },
+  payNowText: {
+    color: '#EA580C',
+    fontSize: 16,
+    fontWeight: '900',
+  },
+  paymentMethodBtn: {
+    alignItems: 'center',
+    borderRadius: 16,
+    height: 48,
+    justifyContent: 'center',
+    width: 48,
+  },
+  penaltyChip: {
     alignItems: 'center',
     backgroundColor: '#EF4444',
+    borderRadius: 12,
+    flexDirection: 'row',
+    gap: 6,
     paddingHorizontal: 10,
     paddingVertical: 6,
-    borderRadius: 12,
-    gap: 6,
   },
   penaltyChipText: {
     color: '#FFF',
     fontSize: 10,
     fontWeight: '900',
   },
-  balanceStats: {
-    flexDirection: 'row',
-    backgroundColor: 'rgba(0,0,0,0.15)',
-    borderRadius: 20,
-    padding: 16,
-    marginBottom: 24,
-    alignItems: 'center',
-  },
-  balanceStatItem: {
+  safeArea: {
     flex: 1,
+  },
+  scrollContent: {
+    padding: 20,
+    paddingBottom: 100,
   },
   statLabelText: {
     color: 'rgba(255,255,255,0.7)',
@@ -316,118 +408,26 @@ const styles = StyleSheet.create({
     marginTop: 4,
   },
   statVerticalLine: {
-    width: 1,
-    height: 30,
     backgroundColor: 'rgba(255,255,255,0.2)',
+    height: 30,
     marginHorizontal: 16,
-  },
-  payNowBtn: {
-    backgroundColor: '#FFF',
-    height: 56,
-    borderRadius: 18,
-    flexDirection: 'row',
-    justifyContent: 'center',
-    alignItems: 'center',
-    gap: 10,
-  },
-  payNowText: {
-    fontSize: 16,
-    fontWeight: '900',
-    color: '#EA580C',
-  },
-  infoBanner: {
-    flexDirection: 'row',
-    padding: 18,
-    borderRadius: 24,
-    marginBottom: 32,
-    alignItems: 'flex-start',
-    gap: 14,
-    borderWidth: 1,
-    borderColor: 'rgba(234, 88, 12, 0.1)',
-  },
-  infoDescription: {
-    flex: 1,
-    fontSize: 13,
-    lineHeight: 20,
-    fontWeight: '600',
-  },
-  bold: {
-    fontWeight: '900',
-  },
-  listHeader: {
-    marginBottom: 16,
-  },
-  listTitle: {
-    fontSize: 18,
-    fontWeight: '900',
-  },
-  invoiceItem: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    padding: 18,
-    borderRadius: 28,
-    marginBottom: 12,
-    borderWidth: 1,
+    width: 1,
   },
   statusDot: {
-    width: 8,
-    height: 8,
     borderRadius: 4,
+    height: 8,
     marginRight: 16,
+    width: 8,
   },
-  invoiceMain: {
-    flex: 1,
-  },
-  invoiceNumber: {
-    fontSize: 15,
-    fontWeight: '800',
-  },
-  invoiceDate: {
-    fontSize: 12,
-    marginTop: 4,
-    fontWeight: '600',
-  },
-  invoiceAmountContainer: {
-    alignItems: 'flex-end',
-    marginRight: 12,
-  },
-  invoiceAmountValue: {
-    fontSize: 16,
-    fontWeight: '900',
-  },
-  currency: {
-    fontSize: 10,
-    fontWeight: '700',
-    opacity: 0.6,
-  },
-  invoiceStatusLabel: {
-    fontSize: 11,
-    fontWeight: '800',
-    marginTop: 4,
-  },
-  paidBadge: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    backgroundColor: 'rgba(16, 185, 129, 0.1)',
-    paddingHorizontal: 8,
-    paddingVertical: 4,
-    borderRadius: 8,
-    marginTop: 6,
-    gap: 4,
-  },
-  paidText: {
-    color: '#10B981',
-    fontSize: 10,
-    fontWeight: '900',
-  },
-  emptyState: {
-    padding: 40,
-    alignItems: 'center',
-    gap: 16,
-  },
-  emptyText: {
+  subtitle: {
     fontSize: 14,
     fontWeight: '700',
+    marginTop: 2,
+  },
+  title: {
+    fontSize: 28,
+    fontWeight: '900',
+    letterSpacing: -1,
   },
 });
 

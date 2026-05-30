@@ -157,62 +157,126 @@ export const LivreurSupportScreen: React.FC = () => {
 };
 
 const styles = StyleSheet.create({
+  backBtn: {
+    alignItems: 'center',
+    borderColor: 'rgba(155,161,166,0.1)',
+    borderRadius: 14,
+    borderWidth: 1,
+    height: 44,
+    justifyContent: 'center',
+    width: 44,
+  },
+  channelCard: {
+    alignItems: 'center',
+    borderColor: 'rgba(155,161,166,0.05)',
+    borderRadius: 24,
+    borderWidth: 1,
+    flexDirection: 'row',
+    marginBottom: 12,
+    padding: 20,
+  },
+  channelInfo: {
+    flex: 1,
+    marginLeft: 16,
+  },
+  channelSub: {
+    fontSize: 12,
+    fontWeight: '600',
+    marginTop: 2,
+  },
+  channelTitle: {
+    fontSize: 16,
+    fontWeight: '800',
+  },
   container: {
     flex: 1,
   },
-  header: {
-    flexDirection: 'row',
+  faqCard: {
     alignItems: 'center',
+    borderRadius: 24,
+    flexDirection: 'row',
+    gap: 16,
+    padding: 20,
+  },
+  faqContent: {
+    flex: 1,
+  },
+  faqSection: {
+    marginTop: 24,
+  },
+  faqSub: {
+    fontSize: 12,
+    fontWeight: '600',
+    marginTop: 2,
+  },
+  faqTitle: {
+    fontSize: 15,
+    fontWeight: '800',
+  },
+  footer: {
+    alignItems: 'center',
+    flexDirection: 'row',
+    gap: 8,
+    justifyContent: 'center',
+    marginTop: 48,
+    opacity: 0.5,
+  },
+  footerText: {
+    fontSize: 12,
+    fontWeight: '700',
+    letterSpacing: 0.5,
+  },
+  header: {
+    alignItems: 'center',
+    flexDirection: 'row',
     justifyContent: 'space-between',
     paddingHorizontal: 24,
     paddingVertical: 15,
-  },
-  backBtn: {
-    width: 44,
-    height: 44,
-    borderRadius: 14,
-    justifyContent: 'center',
-    alignItems: 'center',
-    borderWidth: 1,
-    borderColor: 'rgba(155,161,166,0.1)',
   },
   headerTitle: {
     fontSize: 22,
     fontWeight: '900',
     letterSpacing: -0.5,
   },
-  scrollContent: {
-    padding: 24,
-    paddingBottom: 40,
-  },
   heroBox: {
     alignItems: 'center',
-    paddingVertical: 32,
-    paddingHorizontal: 16,
     borderRadius: 32,
     marginBottom: 40,
+    paddingHorizontal: 16,
+    paddingVertical: 32,
   },
   heroIconBox: {
-    width: 100,
-    height: 100,
-    borderRadius: 50,
-    justifyContent: 'center',
     alignItems: 'center',
+    borderRadius: 50,
+    height: 100,
+    justifyContent: 'center',
     marginBottom: 24,
-  },
-  heroTitle: {
-    fontSize: 22,
-    fontWeight: '900',
-    textAlign: 'center',
-    letterSpacing: -0.5,
+    width: 100,
   },
   heroSub: {
     fontSize: 14,
     fontWeight: '600',
-    textAlign: 'center',
-    marginTop: 12,
     lineHeight: 22,
+    marginTop: 12,
     paddingHorizontal: 20,
+    textAlign: 'center',
+  },
+  heroTitle: {
+    fontSize: 22,
+    fontWeight: '900',
+    letterSpacing: -0.5,
+    textAlign: 'center',
+  },
+  iconBox: {
+    alignItems: 'center',
+    borderRadius: 18,
+    height: 54,
+    justifyContent: 'center',
+    width: 54,
+  },
+  scrollContent: {
+    padding: 24,
+    paddingBottom: 40,
   },
   sectionHeader: {
     marginBottom: 20,
@@ -222,70 +286,6 @@ const styles = StyleSheet.create({
     fontSize: 11,
     fontWeight: '900',
     letterSpacing: 1.2,
-  },
-  channelCard: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    padding: 20,
-    borderRadius: 24,
-    marginBottom: 12,
-    borderWidth: 1,
-    borderColor: 'rgba(155,161,166,0.05)',
-  },
-  iconBox: {
-    width: 54,
-    height: 54,
-    borderRadius: 18,
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-  channelInfo: {
-    flex: 1,
-    marginLeft: 16,
-  },
-  channelTitle: {
-    fontSize: 16,
-    fontWeight: '800',
-  },
-  channelSub: {
-    fontSize: 12,
-    fontWeight: '600',
-    marginTop: 2,
-  },
-  faqSection: {
-    marginTop: 24,
-  },
-  faqCard: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    padding: 20,
-    borderRadius: 24,
-    gap: 16,
-  },
-  faqContent: {
-    flex: 1,
-  },
-  faqTitle: {
-    fontSize: 15,
-    fontWeight: '800',
-  },
-  faqSub: {
-    fontSize: 12,
-    fontWeight: '600',
-    marginTop: 2,
-  },
-  footer: {
-    marginTop: 48,
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-    gap: 8,
-    opacity: 0.5,
-  },
-  footerText: {
-    fontSize: 12,
-    fontWeight: '700',
-    letterSpacing: 0.5,
   },
 });
 

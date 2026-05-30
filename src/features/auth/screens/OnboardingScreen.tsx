@@ -375,81 +375,124 @@ export const OnboardingScreen: React.FC = () => {
 };
 
 const styles = StyleSheet.create({
+  card: {
+    backgroundColor: 'rgba(255, 255, 255, 0.4)',
+    borderRadius: 40,
+    borderWidth: 1,
+    overflow: 'hidden',
+  },
+  cardAndroid: {
+    borderRadius: 40,
+    borderWidth: 1,
+    overflow: 'hidden',
+  },
+  cardContent: {
+    alignItems: 'center',
+    padding: 32,
+  },
+  cardWrapper: {
+    marginBottom: 20,
+    paddingHorizontal: 24,
+    width: '100%',
+  },
   container: {
     flex: 1,
   },
-  safeArea: {
-    flex: 1,
+  description: {
+    fontSize: 16,
+    fontWeight: '500',
+    lineHeight: 24,
+    textAlign: 'center',
+  },
+  dot: {
+    borderRadius: 4,
+    height: 8,
+  },
+  footer: {
+    alignItems: 'center',
+    elevation: 20,
+    flexDirection: 'row',
+    height: 120,
+    justifyContent: 'space-between',
+    paddingHorizontal: 24,
+    zIndex: 20,
   },
   header: {
-    height: 60,
-    paddingHorizontal: 24,
-    justifyContent: 'center',
     alignItems: 'flex-end',
-  },
-  skipButton: {
-    minWidth: 76,
-    padding: 8,
-    borderRadius: 999,
-    alignItems: 'center',
-  },
-  skipText: {
-    fontWeight: '700',
-    fontSize: 16,
-    letterSpacing: 0.5,
-  },
-  slide: {
-    width,
-    flex: 1,
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    paddingBottom: 40,
-  },
-  visualContainer: {
-    height: height * 0.45,
+    height: 60,
     justifyContent: 'center',
-    alignItems: 'center',
+    paddingHorizontal: 24,
   },
   mainIconCircle: {
-    width: 160,
-    height: 160,
-    borderRadius: 80,
-    justifyContent: 'center',
     alignItems: 'center',
+    borderRadius: 80,
+    elevation: 15,
+    height: 160,
+    justifyContent: 'center',
     shadowColor: '#000',
     shadowOffset: { width: 0, height: 20 },
     shadowOpacity: 0.2,
     shadowRadius: 30,
-    elevation: 15,
+    width: 160,
+  },
+  nextButton: {
+    borderRadius: 30,
+    elevation: 8,
+    height: 60,
+    justifyContent: 'center',
+    paddingHorizontal: 24,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 10 },
+    shadowOpacity: 0.2,
+    shadowRadius: 15,
+  },
+  nextButtonContent: {
+    alignItems: 'center',
+    flexDirection: 'row',
+    gap: 8,
+  },
+  nextText: {
+    color: 'white',
+    fontSize: 18,
+    fontWeight: '900',
   },
   orbitIcon: {
+    alignItems: 'center',
+    borderRadius: 16,
+    borderWidth: 1,
+    height: 32,
+    justifyContent: 'center',
     position: 'absolute',
     width: 32,
-    height: 32,
-    borderRadius: 16,
-    justifyContent: 'center',
+  },
+  pagination: {
     alignItems: 'center',
-    borderWidth: 1,
+    flexDirection: 'row',
+    gap: 8,
   },
-  cardWrapper: {
-    width: '100%',
-    paddingHorizontal: 24,
-    marginBottom: 20,
+  safeArea: {
+    flex: 1,
   },
-  card: {
-    borderRadius: 40,
-    overflow: 'hidden',
-    borderWidth: 1,
-    backgroundColor: 'rgba(255, 255, 255, 0.4)',
-  },
-  cardAndroid: {
-    borderRadius: 40,
-    overflow: 'hidden',
-    borderWidth: 1,
-  },
-  cardContent: {
-    padding: 32,
+  skipButton: {
     alignItems: 'center',
+    borderRadius: 999,
+    minWidth: 76,
+    padding: 8,
+  },
+  skipText: {
+    fontSize: 16,
+    fontWeight: '700',
+    letterSpacing: 0.5,
+  },
+  slide: {
+    alignItems: 'center',
+    flex: 1,
+    justifyContent: 'space-between',
+    paddingBottom: 40,
+    width,
+  },
+  slidesList: {
+    zIndex: 1,
   },
   subtitle: {
     fontSize: 12,
@@ -460,57 +503,14 @@ const styles = StyleSheet.create({
   title: {
     fontSize: 32,
     fontWeight: '900',
-    textAlign: 'center',
-    marginBottom: 16,
     letterSpacing: -1,
-  },
-  description: {
-    fontSize: 16,
+    marginBottom: 16,
     textAlign: 'center',
-    lineHeight: 24,
-    fontWeight: '500',
   },
-  footer: {
-    height: 120,
-    paddingHorizontal: 24,
-    flexDirection: 'row',
-    justifyContent: 'space-between',
+  visualContainer: {
     alignItems: 'center',
-    zIndex: 20,
-    elevation: 20,
-  },
-  slidesList: {
-    zIndex: 1,
-  },
-  pagination: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 8,
-  },
-  dot: {
-    height: 8,
-    borderRadius: 4,
-  },
-  nextButton: {
-    height: 60,
-    paddingHorizontal: 24,
-    borderRadius: 30,
+    height: height * 0.45,
     justifyContent: 'center',
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 10 },
-    shadowOpacity: 0.2,
-    shadowRadius: 15,
-    elevation: 8,
-  },
-  nextButtonContent: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 8,
-  },
-  nextText: {
-    color: 'white',
-    fontSize: 18,
-    fontWeight: '900',
   },
 });
 

@@ -275,47 +275,35 @@ export const LivreurProfileScreen: React.FC = () => {
 };
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-  },
-  scrollContent: {
-    padding: 24,
-    paddingBottom: 100,
-  },
-  header: {
-    alignItems: 'center',
-    marginBottom: 40,
-    marginTop: 20,
-  },
-  avatarWrapper: {
-    position: 'relative',
-    marginBottom: 20,
+  avatar: {
+    borderRadius: 38,
+    height: '100%',
+    width: '100%',
   },
   avatarBorder: {
-    width: 120,
-    height: 120,
+    alignItems: 'center',
     borderRadius: 44,
     borderWidth: 3,
-    padding: 4,
+    height: 120,
     justifyContent: 'center',
-    alignItems: 'center',
+    padding: 4,
+    width: 120,
   },
-  avatar: {
-    width: '100%',
-    height: '100%',
-    borderRadius: 38,
+  avatarWrapper: {
+    marginBottom: 20,
+    position: 'relative',
   },
   cameraBtn: {
-    position: 'absolute',
+    alignItems: 'center',
+    borderColor: '#FFF',
+    borderRadius: 16,
+    borderWidth: 4,
     bottom: -5,
+    height: 40,
+    justifyContent: 'center',
+    position: 'absolute',
     right: -5,
     width: 40,
-    height: 40,
-    borderRadius: 16,
-    justifyContent: 'center',
-    alignItems: 'center',
-    borderWidth: 4,
-    borderColor: '#FFF',
     ...Platform.select({
       ios: {
         shadowColor: '#000',
@@ -328,40 +316,72 @@ const styles = StyleSheet.create({
       },
     }),
   },
-  userInfo: {
-    alignItems: 'center',
+  container: {
+    flex: 1,
   },
-  userName: {
-    fontSize: 26,
-    fontWeight: '900',
-    letterSpacing: -0.5,
+  header: {
+    alignItems: 'center',
+    marginBottom: 40,
+    marginTop: 20,
+  },
+  item: {
+    alignItems: 'center',
+    flexDirection: 'row',
+    padding: 20,
+  },
+  itemContent: {
+    flex: 1,
+    marginLeft: 16,
+  },
+  itemIcon: {
+    alignItems: 'center',
+    borderRadius: 14,
+    height: 44,
+    justifyContent: 'center',
+    width: 44,
+  },
+  itemLabel: {
+    fontSize: 15,
+    fontWeight: '800',
+  },
+  itemValue: {
+    fontSize: 12,
+    fontWeight: '600',
   },
   locRow: {
-    flexDirection: 'row',
     alignItems: 'center',
+    flexDirection: 'row',
     gap: 4,
     marginTop: 6,
   },
-  userEmail: {
-    fontSize: 14,
-    fontWeight: '600',
-  },
-  verifiedBadge: {
-    flexDirection: 'row',
+  logoutBtn: {
     alignItems: 'center',
-    gap: 6,
-    marginTop: 16,
-    paddingHorizontal: 16,
-    paddingVertical: 8,
-    borderRadius: 12,
+    borderColor: 'rgba(239, 68, 68, 0.1)',
+    borderRadius: 24,
+    borderWidth: 1,
+    flexDirection: 'row',
+    gap: 12,
+    justifyContent: 'center',
+    marginTop: 10,
+    padding: 20,
   },
-  verifiedText: {
-    fontSize: 10,
-    fontWeight: '900',
-    letterSpacing: 1,
+  logoutText: {
+    color: '#EF4444',
+    fontSize: 16,
+    fontWeight: '800',
+  },
+  scrollContent: {
+    padding: 24,
+    paddingBottom: 100,
   },
   section: {
     marginBottom: 32,
+  },
+  sectionCard: {
+    borderColor: 'rgba(155,161,166,0.1)',
+    borderRadius: 28,
+    borderWidth: 1,
+    overflow: 'hidden',
   },
   sectionTitle: {
     fontSize: 11,
@@ -370,65 +390,45 @@ const styles = StyleSheet.create({
     marginBottom: 16,
     marginLeft: 8,
   },
-  sectionCard: {
-    borderRadius: 28,
-    overflow: 'hidden',
-    borderWidth: 1,
-    borderColor: 'rgba(155,161,166,0.1)',
+  userEmail: {
+    fontSize: 14,
+    fontWeight: '600',
   },
-  item: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    padding: 20,
-  },
-  itemIcon: {
-    width: 44,
-    height: 44,
-    borderRadius: 14,
-    justifyContent: 'center',
+  userInfo: {
     alignItems: 'center',
   },
-  itemContent: {
-    flex: 1,
-    marginLeft: 16,
-  },
-  itemLabel: {
-    fontSize: 15,
-    fontWeight: '800',
+  userName: {
+    fontSize: 26,
+    fontWeight: '900',
+    letterSpacing: -0.5,
   },
   valueRow: {
-    flexDirection: 'row',
     alignItems: 'center',
+    flexDirection: 'row',
     gap: 4,
     marginTop: 2,
   },
-  itemValue: {
-    fontSize: 12,
-    fontWeight: '600',
-  },
-  logoutBtn: {
-    flexDirection: 'row',
+  verifiedBadge: {
     alignItems: 'center',
-    justifyContent: 'center',
-    padding: 20,
-    borderRadius: 24,
-    gap: 12,
-    marginTop: 10,
-    borderWidth: 1,
-    borderColor: 'rgba(239, 68, 68, 0.1)',
+    borderRadius: 12,
+    flexDirection: 'row',
+    gap: 6,
+    marginTop: 16,
+    paddingHorizontal: 16,
+    paddingVertical: 8,
   },
-  logoutText: {
-    color: '#EF4444',
-    fontSize: 16,
-    fontWeight: '800',
+  verifiedText: {
+    fontSize: 10,
+    fontWeight: '900',
+    letterSpacing: 1,
   },
   versionText: {
-    textAlign: 'center',
     fontSize: 11,
     fontWeight: '700',
+    letterSpacing: 0.5,
     marginTop: 40,
     opacity: 0.5,
-    letterSpacing: 0.5,
+    textAlign: 'center',
   },
 });
 

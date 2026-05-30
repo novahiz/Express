@@ -30,11 +30,11 @@ export const Card: React.FC<CardProps> = ({ children, style }) => {
 const styles = StyleSheet.create({
   card: {
     borderRadius: Spacing.borderRadius.xl,
+    elevation: 4,
+    overflow: 'hidden',
     padding: Spacing.lg,
     shadowOffset: { width: 0, height: 8 },
     shadowOpacity: 0.12,
     shadowRadius: 16,
-    elevation: 4,
-    overflow: 'hidden',
   },
 });

@@ -170,25 +170,25 @@ export function HomeScreen() {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1 },
-  stickyHeader: { position: 'absolute', top: 0, left: 0, right: 0, zIndex: 1000 },
-  blurContainer: { width: '100%', borderBottomWidth: 1, borderBottomColor: 'rgba(0,0,0,0.05)' },
-  stickyContent: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 20, paddingVertical: 10, paddingTop: Platform.OS === 'ios' ? 0 : 15 },
-  stickyAvatar: { width: 32, height: 32, borderRadius: 16, borderWidth: 1, borderColor: 'rgba(0,0,0,0.1)' },
-  stickyTitle: { fontSize: 18, fontWeight: '900', letterSpacing: -0.3 },
-  notifDot: { position: 'absolute', top: 5, right: 5, width: 8, height: 8, borderRadius: 4, borderWidth: 1.5, borderColor: '#FFF' },
-  scrollContent: { paddingHorizontal: 20, paddingBottom: 100, paddingTop: 70 },
-  closedBanner: { flexDirection: 'row', alignItems: 'center', padding: 15, borderRadius: 18, marginBottom: 20, gap: 12 },
+  blurContainer: { borderBottomColor: 'rgba(0,0,0,0.05)', borderBottomWidth: 1, width: '100%' },
+  closedBanner: { alignItems: 'center', borderRadius: 18, flexDirection: 'row', gap: 12, marginBottom: 20, padding: 15 },
   closedBannerText: { fontSize: 13, fontWeight: '800' },
-  sectionHeader: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginTop: 10, marginBottom: 15 },
-  sectionTitle: { fontSize: 22, fontWeight: '900', letterSpacing: -0.4 },
-  recentCard: { borderRadius: 24, padding: 10, marginBottom: 30 },
-  recentItem: { flexDirection: 'row', alignItems: 'center', paddingVertical: 15, paddingHorizontal: 10 },
-  recentIcon: { width: 44, height: 44, borderRadius: 12, justifyContent: 'center', alignItems: 'center' },
+  container: { flex: 1 },
+  emptyText: { color: '#888', fontStyle: 'italic', padding: 20, textAlign: 'center' },
+  notifDot: { borderColor: '#FFF', borderRadius: 4, borderWidth: 1.5, height: 8, position: 'absolute', right: 5, top: 5, width: 8 },
+  recentCard: { borderRadius: 24, marginBottom: 30, padding: 10 },
+  recentDate: { color: '#888', fontSize: 12, marginTop: 4 },
+  recentIcon: { alignItems: 'center', borderRadius: 12, height: 44, justifyContent: 'center', width: 44 },
+  recentItem: { alignItems: 'center', flexDirection: 'row', paddingHorizontal: 10, paddingVertical: 15 },
   recentItemContent: { flex: 1, marginLeft: 15 },
   recentLocation: { fontSize: 15, fontWeight: 'bold' },
-  recentDate: { fontSize: 12, color: '#888', marginTop: 4 },
   recentPrice: { fontSize: 15, fontWeight: 'bold' },
-  emptyText: { textAlign: 'center', padding: 20, color: '#888', fontStyle: 'italic' }
+  scrollContent: { paddingBottom: 100, paddingHorizontal: 20, paddingTop: 70 },
+  sectionHeader: { alignItems: 'center', flexDirection: 'row', justifyContent: 'space-between', marginBottom: 15, marginTop: 10 },
+  sectionTitle: { fontSize: 22, fontWeight: '900', letterSpacing: -0.4 },
+  stickyAvatar: { borderColor: 'rgba(0,0,0,0.1)', borderRadius: 16, borderWidth: 1, height: 32, width: 32 },
+  stickyContent: { alignItems: 'center', flexDirection: 'row', justifyContent: 'space-between', paddingHorizontal: 20, paddingTop: Platform.OS === 'ios' ? 0 : 15, paddingVertical: 10 },
+  stickyHeader: { left: 0, position: 'absolute', right: 0, top: 0, zIndex: 1000 },
+  stickyTitle: { fontSize: 18, fontWeight: '900', letterSpacing: -0.3 }
 });
 

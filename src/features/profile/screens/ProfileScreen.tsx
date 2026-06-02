@@ -11,6 +11,7 @@ import {
   Bell, 
   Moon, 
   Sun, 
+  Globe,
   LogOut, 
   Headset,
   ChevronRight
@@ -22,7 +23,7 @@ import { useTheme } from '../../../core/theme/ThemeContext';
 import AppBackground from '../../../core/components/AppBackground';
 import { useAuthStore } from '../../../core/store/use-auth-store';
 import * as ImagePicker from 'expo-image-picker';
-import i18n from '../../../core/i18n';
+import i18n, { saveLocale } from '../../../core/i18n';
 import { 
   ProfileHeader, 
   BusinessBanner, 
@@ -92,6 +93,15 @@ export const ProfileScreen: React.FC = () => {
     }
   };
 
+  const [locale, setLocale] = useState(i18n.language);
+
+  const toggleLocale = async () => {
+    const next = locale === 'fr' ? 'en' : 'fr';
+    await i18n.changeLanguage(next);
+    await saveLocale(next);
+    setLocale(next);
+  };
+
   const ACCOUNT_ITEMS = [
     { id: '1', title: 'Informations personnelles', icon: User, route: 'EditProfile' },
     { id: '2', title: 'Adresses enregistrées', icon: MapPin, route: 'Addresses' },
@@ -115,6 +125,13 @@ export const ProfileScreen: React.FC = () => {
       icon: isDark ? Sun : Moon,
       onPress: toggleTheme,
       rightContent: <Switch value={isDark} onValueChange={toggleTheme} trackColor={{ false: '#E5E7EB', true: '#FF8C33' }} thumbColor={isDark ? '#FFF' : '#F9FAFB'} />,
+    },
+    {
+      id: 'p3',
+      title: 'Language / Langue',
+      icon: Globe,
+      onPress: toggleLocale,
+      rightContent: <Text style={{ fontSize: 14, fontWeight: '600', color: isDark ? '#FF8C33' : '#FF6B00' }}>{locale === 'fr' ? 'FR' : 'EN'}</Text>,
     },
   ];
 

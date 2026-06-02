@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { StyleSheet, View, Text, ScrollView, TouchableOpacity, Alert } from 'react-native';
+import { Switch } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { 
   User, 
@@ -108,12 +109,12 @@ export const ProfileScreen: React.FC = () => {
       route: 'Notifications',
       rightContent: <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}><View style={{ width: 8, height: 8, borderRadius: 4, backgroundColor: '#EF4444' }} /><ChevronRight size={18} color="#D1D5DB" /></View>
     },
-    { 
-      id: 'p2', 
-      title: i18n.t('profile.screen.dark_mode'), 
-      icon: isDark ? Sun : Moon, 
+    {
+      id: 'p2',
+      title: i18n.t('profile.screen.dark_mode'),
+      icon: isDark ? Sun : Moon,
       onPress: toggleTheme,
-      rightContent: <Text style={{ color: '#9CA3AF', fontSize: 13 }}>{isDark ? i18n.t('profile.screen.enabled') : i18n.t('profile.screen.disabled')}</Text>
+      rightContent: <Switch value={isDark} onValueChange={toggleTheme} trackColor={{ false: '#E5E7EB', true: '#FF8C33' }} thumbColor={isDark ? '#FFF' : '#F9FAFB'} />,
     },
   ];
 

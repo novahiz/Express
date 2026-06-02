@@ -13,6 +13,7 @@ import { useNavigation, useRoute } from '@react-navigation/native';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { ChevronLeft } from 'lucide-react-native';
 import { useTheme } from '../../../core/theme/ThemeContext';
+import { a11y } from '../../../core/utils/a11y';
 import { RootStackParamList } from '../../../navigation/types';
 import { supabase } from '../../../core/lib/supabase';
 import AppBackground from '../../../core/components/AppBackground';
@@ -183,9 +184,10 @@ export const VerificationScreen: React.FC = () => {
             contentContainerStyle={styles.scrollContent}
             showsVerticalScrollIndicator={false}
           >
-            <TouchableOpacity 
+            <TouchableOpacity
               onPress={() => navigation.goBack()}
               style={[styles.backButton, { backgroundColor: isDark ? 'rgba(255,255,255,0.1)' : '#FFF' }]}
+              {...a11y.button('Retour')}
             >
               <ChevronLeft size={24} color={colors.text} />
             </TouchableOpacity>

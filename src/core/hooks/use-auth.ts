@@ -48,6 +48,12 @@ export function useAuth() {
         showToast(i18n.t('auth.alerts.fill_all_fields'), 'warning');
         return;
       }
+      // Email format validation
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!emailRegex.test(formData.email.trim())) {
+        showToast(i18n.t('auth.alerts.invalid_email_format') || 'Format email invalide.', 'warning');
+        return;
+      }
       setLoading(true);
       const { error } = await supabase.auth.signInWithPassword({
         email: formData.email.trim(),
@@ -79,6 +85,12 @@ export function useAuth() {
       }
       if (!formData.email.trim()) {
         showToast(i18n.t('auth.alerts.email_required'), 'warning');
+        return;
+      }
+      // Email format validation (signup)
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!emailRegex.test(formData.email.trim())) {
+        showToast(i18n.t('auth.alerts.invalid_email_format') || 'Format email invalide.', 'warning');
         return;
       }
       if (!formData.phone.trim()) {

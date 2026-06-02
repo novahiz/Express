@@ -26,6 +26,7 @@ import { useNavigation } from '@react-navigation/native';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { RootStackParamList } from '../../../navigation/types';
 import { useTheme } from '../../../core/theme/ThemeContext';
+import { a11y } from '../../../core/utils/a11y';
 import { useOrderStore } from '../../../core/store/use-order-store';
 
 const { width } = Dimensions.get('window');
@@ -130,9 +131,10 @@ export const OrdersScreen: React.FC = () => {
                   {['assigned', 'picked_up', 'delivering'].includes(order.status) && (
                     <>
                       <View style={[styles.divider, { backgroundColor: colors.border, marginTop: 15 }]} />
-                      <TouchableOpacity 
+                      <TouchableOpacity
                         style={[styles.trackBtn, { backgroundColor: isDark ? 'rgba(255,140,51,0.14)' : '#FFF7ED' }]}
                         onPress={() => navigation.navigate('OrderDetails', { id: order.id })}
+                        {...a11y.button('Suivre mon colis', 'Voir les détails et le suivi de cette commande')}
                       >
                         <MapIcon size={18} color={colors.primary} />
                         <Text style={[styles.trackBtnText, { color: colors.primary }]}>Suivre mon colis</Text>

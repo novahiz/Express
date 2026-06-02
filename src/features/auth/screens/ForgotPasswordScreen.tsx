@@ -21,6 +21,7 @@ import AppBackground from '../../../core/components/AppBackground';
 import Logo from '../../../core/components/Logo';
 import ModernToast from '../../../core/components/ModernToast';
 import i18n from '../../../core/i18n';
+import { a11y } from '../../../core/utils/a11y';
 import { FocusableInputContainer } from '../../../core/components/ui/FocusableInputContainer';
 
 export default function ForgotPasswordScreen() {
@@ -52,6 +53,7 @@ export default function ForgotPasswordScreen() {
             <TouchableOpacity
               onPress={() => navigation.goBack()}
               style={[styles.backButton, { backgroundColor: isDark ? 'rgba(255,255,255,0.10)' : '#FFFFFF' }]}
+              {...a11y.button('Retour')}
             >
               <ChevronLeft size={24} color={colors.text} />
             </TouchableOpacity>
@@ -98,6 +100,7 @@ export default function ForgotPasswordScreen() {
                         onChangeText={(val) => handleInputChange('email', val)}
                         keyboardType="email-address"
                         autoCapitalize="none"
+                        {...a11y.input(i18n.t('auth.forgot_password.email_label'), i18n.t('auth.forgot_password.email_placeholder') || 'Entrez votre adresse email')}
                       />
                     }
                   />
@@ -105,10 +108,9 @@ export default function ForgotPasswordScreen() {
 
                 <TouchableOpacity
                   style={[styles.primaryButton, { backgroundColor: colors.primary, opacity: loading ? 0.8 : 1 }]}
-                  onPress={async () => {
-                    await handleForgotPassword();
-                  }}
+                  onPress={async () => { await handleForgotPassword(); }}
                   disabled={loading}
+                  {...a11y.button(i18n.t('auth.forgot_password.submit'), loading ? 'Envoi en cours' : 'Envoyer le code de récupération')}
                 >
                   {loading ? (
                     <ActivityIndicator color="#FFF" />

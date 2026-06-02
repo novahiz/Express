@@ -1,6 +1,7 @@
 import React, { createContext, useContext } from 'react';
 import { Colors } from '../constants/Colors';
 import { useThemeStore } from '../store/use-theme-store';
+import { useColorScheme } from '../hooks/use-color-scheme';
 
 type Theme = 'light' | 'dark';
 
@@ -15,20 +16,21 @@ interface ThemeContextType {
 const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 
 export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const selectedTheme = useThemeStore((state) => state.themeChoice);
+  const systemScheme = useColorScheme();
+  const storeChoice = useThemeStore((state) => state.themeChoice);
   const setThemeChoice = useThemeStore((state) => state.setThemeChoice);
-  
-  // Dark mode disabled: always render the light theme.
-  const theme: Theme = 'light';
-  const isDark = false;
-  const colors = Colors.light;
 
-  const setTheme = (_t: Theme) => {
-    setThemeChoice('light');
+  // Use store choice if set, otherwise follow system
+  const theme: Theme = storeChoice ?? systemScheme;
+  const isDark = theme === 'dark';
+  const colors = isDark ? Colors.dark : Colors.light;
+
+  const setTheme = (t: Theme) => {
+    setThemeChoice(t);
   };
 
   const toggleTheme = () => {
-    setThemeChoice('light');
+    setThemeChoice(isDark ? 'light' : 'dark');
   };
 
   return (

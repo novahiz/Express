@@ -11,15 +11,16 @@ import {
   Platform
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { 
-  Mail, 
-  Lock, 
-  User, 
-  Eye, 
-  EyeOff, 
-  Building2, 
+import {
+  Mail,
+  Lock,
+  User,
+  Eye,
+  EyeOff,
+  Building2,
   ChevronLeft,
-  MapPin
+  MapPin,
+  Fingerprint,
 } from 'lucide-react-native';
 import { useTheme } from '../../../core/theme/ThemeContext';
 import AppBackground from '../../../core/components/AppBackground';
@@ -29,7 +30,10 @@ import Animated, { FadeIn, FadeInUp, FadeInDown, LinearTransition } from 'react-
 import CountryPicker, { Flag, DARK_THEME, DEFAULT_THEME } from 'react-native-country-picker-modal';
 import ModernToast from '../../../core/components/ModernToast';
 import { useAuth } from '../../../core/hooks/use-auth';
+import { useSecurityStore } from '../../../core/store/use-security-store';
+import { supabase } from '../../../core/lib/supabase';
 import { useTranslation } from 'react-i18next';
+import { a11y } from '../../../core/utils/a11y';
 import { SignUpRoleModal } from '../components/SignUpRoleModal';
 import { AppTextInput } from '../../../core/components/ui/AppTextInput';
 
@@ -40,6 +44,41 @@ export function LoginScreen() {
   const [focusedField, setFocusedField] = useState<'email' | 'password' | null>(null);
   const { t } = useTranslation();
   const { colors, isDark } = useTheme();
+  const { isBiometricAvailable, isBiometricEnabled, authenticate, refreshBiometricAvailability } = useSecurityStore();
+  const [biometricLoading, setBiometricLoading] = useState(false);
+
+  // Check biometric availability on mount
+  React.useEffect(() => {
+    refreshBiometricAvailability();
+  }, []);
+
+  const handleBiometricLogin = async () => {
+    if (!isBiometricAvailable || !isBiometricEnabled) {
+      showToast(t('auth.alerts.biometric_not_available') || 'Biométrie non disponible ou non activée.', 'warning');
+      return;
+    }
+    setBiometricLoading(true);
+    try {
+      const success = await authenticate('Authentifiez-vous pour vous connecter.');
+      if (success) {
+        // Biometric auth succeeded — the auth store session check will handle navigation
+        // Trigger a session check in case the user already has a valid session
+        const { data: { session } } = await supabase.auth.getSession();
+        if (session) {
+          // Session exists, auth state change will redirect
+        } else {
+          showToast('Session introuvable. Connectez-vous avec votre mot de passe.', 'warning');
+        }
+      } else {
+        showToast(t('auth.alerts.biometric_failed') || 'Authentification biométrique échouée.', 'error');
+      }
+    } catch (e) {
+      showToast('Erreur biométrie.', 'error');
+    } finally {
+      setBiometricLoading(false);
+    }
+  };
+
   const {
     isLogin,
     setIsLogin,
@@ -187,6 +226,28 @@ export function LoginScreen() {
                     >
                       {loading ? <ActivityIndicator color="#FFF" /> : <Text style={styles.buttonText}>{t('auth.login.submit')}</Text>}
                     </TouchableOpacity>
+
+                    {/* Biometric Login Button */}
+                    {isBiometricAvailable && isBiometricEnabled && (
+                      <TouchableOpacity
+                        onPress={handleBiometricLogin}
+                        disabled={biometricLoading}
+                        style={[styles.biometricButton, { borderColor: colors.border }]}
+                        accessibilityLabel="Connexion biométrique"
+                        accessibilityRole="button"
+                      >
+                        {biometricLoading ? (
+                          <ActivityIndicator color={colors.primary} size="small" />
+                        ) : (
+                          <>
+                            <Fingerprint size={20} color={colors.primary} />
+                            <Text style={[styles.biometricText, { color: colors.primary }]}>
+                              {t('auth.login.biometric_login') || 'Empreinte digitale'}
+                            </Text>
+                          </>
+                        )}
+                      </TouchableOpacity>
+                    )}
                   </View>
               </Animated.View>
             </BlurView>
@@ -246,6 +307,20 @@ const styles = StyleSheet.create({
     shadowOffset: { width: 0, height: 6 },
     shadowOpacity: 0.14,
     shadowRadius: 10,
+  },
+  biometricButton: {
+    alignItems: 'center',
+    borderRadius: 20,
+    borderWidth: 1.5,
+    flexDirection: 'row',
+    gap: 10,
+    height: 52,
+    justifyContent: 'center',
+    marginTop: 12,
+  },
+  biometricText: {
+    fontSize: 15,
+    fontWeight: '700',
   },
   label: { fontSize: 13, fontWeight: '800', letterSpacing: 0.5, marginBottom: 8, marginLeft: 4, textTransform: 'uppercase' },
   logoSection: { alignItems: 'center', marginBottom: 30 },

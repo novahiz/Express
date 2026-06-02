@@ -57,6 +57,10 @@ export const AdminLogsScreen: React.FC = () => {
           data={visibleLogs}
           keyExtractor={(item) => item.id}
           contentContainerStyle={styles.listContent}
+          initialNumToRender={10}
+          maxToRenderPerBatch={10}
+          windowSize={5}
+          removeClippedSubviews={true}
           ListHeaderComponent={
             <View style={styles.statsRow}>
               <View style={styles.statBox}>

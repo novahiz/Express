@@ -30,8 +30,9 @@ import {
 } from 'lucide-react-native';
 import Animated, { FadeInDown, FadeInUp } from 'react-native-reanimated';
 import { useTheme } from '../../../core/theme/ThemeContext';
+import { a11y } from '../../../core/utils/a11y';
 import AppBackground from '../../../core/components/AppBackground';
-import { useOrderStore } from '../../../core/store/use-order-store';
+import { useAuthStore } from '../../../core/store/use-auth-store';
 import { BlurView } from 'expo-blur';
 import { RootStackParamList } from '../../../navigation/types';
 
@@ -129,12 +130,14 @@ export const OrderDetailsScreen: React.FC = () => {
               <TouchableOpacity
                 onPress={handleCall}
                 style={[styles.actionBtn, { backgroundColor: isDark ? 'rgba(16,185,129,0.14)' : '#ECFDF5' }]}
+                {...a11y.button('Appeler le coursier', 'Appeler le coursier par téléphone')}
               >
                 <Phone size={20} color="#10B981" />
               </TouchableOpacity>
-              <TouchableOpacity 
+              <TouchableOpacity
                 onPress={() => (navigation as any).navigate('Support')}
                 style={[styles.actionBtn, { backgroundColor: isDark ? 'rgba(255,140,51,0.14)' : '#FFF7ED' }]}
+                {...a11y.button('Contacter le support', 'Ouvrir le chat de support')}
               >
                 <MessageSquare size={20} color={colors.primary} />
               </TouchableOpacity>
@@ -205,7 +208,7 @@ export const OrderDetailsScreen: React.FC = () => {
           </View>
         </View>
 
-        <TouchableOpacity 
+        <TouchableOpacity
           style={[
             styles.cancelBtn,
             {
@@ -214,6 +217,7 @@ export const OrderDetailsScreen: React.FC = () => {
               opacity: order.status === 'delivered' || order.status === 'cancelled' ? 0.5 : 1,
             },
           ]}
+          {...a11y.button('Annuler la commande', 'Annuler cette livraison')}
           disabled={order.status === 'delivered' || order.status === 'cancelled'}
           onPress={() => {
             Alert.alert(

@@ -1,25 +1,26 @@
 import React, { useState } from 'react';
-import { 
-  StyleSheet, 
-  View, 
-  Text, 
-  ScrollView, 
-  TouchableOpacity, 
+import {
+  StyleSheet,
+  View,
+  Text,
+  ScrollView,
+  TouchableOpacity,
   Switch,
-  Alert 
+  Alert
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { 
-  ArrowLeft, 
-  Shield, 
-  Fingerprint, 
-  Key, 
+import {
+  ArrowLeft,
+  Shield,
+  Fingerprint,
+  Key,
   Smartphone,
   Eye,
   LogOut
 } from 'lucide-react-native';
 import { useNavigation } from '@react-navigation/native';
 import { useTheme } from '../../../core/theme/ThemeContext';
+import { a11y } from '../../../core/utils/a11y';
 import AppBackground from '../../../core/components/AppBackground';
 import { useAuthStore } from '../../../core/store/use-auth-store';
 import { supabase } from '../../../core/lib/supabase';
@@ -44,7 +45,7 @@ export const SecurityScreen: React.FC = () => {
       <AppBackground variant="welcome" />
       <SafeAreaView style={{ flex: 1 }}>
         <View style={styles.header}>
-          <TouchableOpacity onPress={() => navigation.goBack()} style={styles.backButton}>
+          <TouchableOpacity onPress={() => navigation.goBack()} style={styles.backButton} {...a11y.button('Retour')}>
             <ArrowLeft size={24} color={colors.text} />
           </TouchableOpacity>
           <Text style={[styles.headerTitle, { color: colors.text }]}>Sécurité</Text>
@@ -62,7 +63,7 @@ export const SecurityScreen: React.FC = () => {
 
           <View style={styles.section}>
             <Text style={[styles.sectionTitle, { color: colors.muted }]}>Accès à l'application</Text>
-            
+
             <View style={styles.settingRow}>
               <View style={styles.settingInfo}>
                 <Fingerprint size={24} color={colors.muted} />
@@ -71,8 +72,8 @@ export const SecurityScreen: React.FC = () => {
                   <Text style={[styles.settingDesc, { color: colors.muted }]}>Utiliser FaceID ou Empreinte</Text>
                 </View>
               </View>
-              <Switch 
-                value={isBiometricEnabled} 
+              <Switch
+                value={isBiometricEnabled}
                 onValueChange={async (nextValue) => {
                   const result = await setBiometricEnabled(nextValue);
                   if (!result.ok && result.message) {
@@ -82,11 +83,12 @@ export const SecurityScreen: React.FC = () => {
                 disabled={!isBiometricAvailable}
                 trackColor={{ false: colors.border, true: isDark ? 'rgba(255,140,51,0.35)' : '#FED7AA' }}
                 thumbColor={isBiometricEnabled ? colors.primary : isDark ? colors.card : '#F9FAFB'}
+                {...a11y.toggle('Authentification biométrie', isBiometricEnabled)}
               />
             </View>
             {!isBiometricAvailable ? (
               <Text style={[styles.helperText, { color: colors.muted }]}>
-                Face ID / empreinte non configuré sur appareil.
+                Biométrie non disponible sur cet appareil.
               </Text>
             ) : null}
 
@@ -104,15 +106,13 @@ export const SecurityScreen: React.FC = () => {
                     Alert.alert('Email manquant', 'Ajoutez un email au profil avant modification.');
                     return;
                   }
-
                   const { error } = await supabase.auth.signInWithOtp({
                     email: user.email,
-                    options: {
-                      shouldCreateUser: false,
-                    },
+                    options: { shouldCreateUser: false },
                   });
                   Alert.alert(error ? 'Erreur' : 'Email envoyé', error ? 'Impossible d envoyer le code.' : 'Code de réinitialisation envoyé.');
                 }}
+                {...a11y.button('Modifier le mot de passe')}
               >
                 <Text style={styles.actionText}>Modifier</Text>
               </TouchableOpacity>
@@ -129,11 +129,12 @@ export const SecurityScreen: React.FC = () => {
                   <Text style={[styles.settingDesc, { color: colors.muted }]}>Code envoyé par SMS ou Email</Text>
                 </View>
               </View>
-              <Switch 
-                value={isTwoFactorEnabled} 
+              <Switch
+                value={isTwoFactorEnabled}
                 onValueChange={setTwoFactorEnabled}
                 trackColor={{ false: colors.border, true: isDark ? 'rgba(255,140,51,0.35)' : '#FED7AA' }}
                 thumbColor={isTwoFactorEnabled ? colors.primary : isDark ? colors.card : '#F9FAFB'}
+                {...a11y.toggle('Double authentification', isTwoFactorEnabled)}
               />
             </View>
           </View>
@@ -141,6 +142,7 @@ export const SecurityScreen: React.FC = () => {
           <TouchableOpacity
             style={[styles.logoutBtn, { backgroundColor: isDark ? 'rgba(239,68,68,0.12)' : '#FEF2F2' }]}
             onPress={logout}
+            {...a11y.button('Déconnexion', 'Se déconnecter du compte')}
           >
             <LogOut size={20} color="#EF4444" />
             <Text style={styles.logoutText}>Déconnexion de tous les appareils</Text>

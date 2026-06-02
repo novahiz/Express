@@ -784,3 +784,32 @@ END;
 $$ LANGUAGE plpgsql SECURITY DEFINER SET search_path = public;
 
 GRANT EXECUTE ON FUNCTION public.get_current_profile() TO authenticated;
+
+-- 23. Agent location history for tracking trail
+CREATE TABLE IF NOT EXISTS public.agent_location_history (
+    id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+    agent_id uuid NOT NULL REFERENCES public.profiles(id) ON DELETE CASCADE,
+    latitude double precision NOT NULL,
+    longitude double precision NOT NULL,
+    heading double precision,
+    recorded_at timestamptz NOT NULL DEFAULT now()
+);
+
+CREATE INDEX IF NOT EXISTS idx_agent_location_history_agent_id
+    ON public.agent_location_history (agent_id, recorded_at DESC);
+
+-- Auto-insert into history on agent_locations update
+CREATE OR REPLACE FUNCTION public.fn_log_agent_location()
+RETURNS trigger AS $$
+BEGIN
+    INSERT INTO public.agent_location_history (agent_id, latitude, longitude, heading, recorded_at)
+    VALUES (NEW.agent_id, NEW.latitude, NEW.longitude, NEW.heading, COALESCE(NEW.updated_at, now()));
+    RETURN NEW;
+END;
+$$ LANGUAGE plpgsql SECURITY DEFINER SET search_path = public;
+
+DROP TRIGGER IF EXISTS trg_log_agent_location ON public.agent_locations;
+CREATE TRIGGER trg_log_agent_location
+    AFTER INSERT OR UPDATE ON public.agent_locations
+    FOR EACH ROW
+    EXECUTE FUNCTION public.fn_log_agent_location();

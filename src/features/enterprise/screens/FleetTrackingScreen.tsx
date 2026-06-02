@@ -8,7 +8,8 @@ import Animated, { FadeInRight, SlideInDown } from 'react-native-reanimated';
 import { MapPin, Phone, Navigation, Maximize2, Minimize2, Activity } from 'lucide-react-native';
 
 import { useTheme } from '../../../core/theme/ThemeContext';
-import { useVehicleSimulation } from '../../../core/hooks/use-vehicle-simulation';
+import { a11y } from '../../../core/utils/a11y';
+import { useRealtimeTracking } from '../../../core/hooks/use-realtime-tracking';
 import AppBackground from '../../../core/components/AppBackground';
 import { FleetMap, FleetMapHandle } from './FleetMap';
 
@@ -21,7 +22,20 @@ export const FleetTrackingScreen: React.FC = () => {
   const navigation = useNavigation();
   const mapRef = useRef<FleetMapHandle>(null);
 
-  const { vehicles, center } = useVehicleSimulation();
+  const { agents, isRealtime, isLoading } = useRealtimeTracking({ fallbackToSimulation: true });
+  const center = { latitude: 9.337, longitude: 2.630 }; // Parakou center
+
+  // Build vehicle-compatible array for FleetMap (backward compat)
+  const vehicles = agents.map((a) => ({
+    id: a.id,
+    name: a.name,
+    status: a.isOnline ? 'En route' as const : 'Libre' as const,
+    target: `${a.latitude.toFixed(3)}, ${a.longitude.toFixed(3)}`,
+    progress: 0.5,
+    latitude: a.latitude,
+    longitude: a.longitude,
+    type: (a.vehicleType === 'bicycle' ? 'bicycle' : 'motorcycle') as 'bicycle' | 'motorcycle',
+  }));
 
   useEffect(() => {
     (async () => {
@@ -44,19 +58,23 @@ export const FleetTrackingScreen: React.FC = () => {
       
       <SafeAreaView style={{ flex: 1 }} edges={['top']}>
         <View style={styles.header}>
-          <TouchableOpacity onPress={() => navigation.goBack()} style={styles.backButton}>
+          <TouchableOpacity onPress={() => navigation.goBack()} style={styles.backButton} {...a11y.button('Retour')}>
             <Ionicons name="chevron-back" size={28} color={colors.text} />
           </TouchableOpacity>
           <View style={styles.headerTitle}>
             <Text style={[styles.title, { color: colors.text }]}>Suivi Live</Text>
-            <View style={[styles.liveBadge, { backgroundColor: 'rgba(239, 68, 68, 0.1)' }]}>
-              <View style={styles.liveDot} />
-              <Text style={styles.liveText}>EN DIRECT (30s)</Text>
+            <View style={[styles.liveBadge, { backgroundColor: isRealtime ? 'rgba(34, 197, 94, 0.1)' : 'rgba(239, 68, 68, 0.1)' }]}>
+              <View style={[styles.liveDot, { backgroundColor: isRealtime ? '#22C55E' : '#EF4444' }]} />
+              <Text style={[styles.liveText, { color: isRealtime ? '#22C55E' : '#EF4444' }]}>
+                {isRealtime ? 'EN DIRECT' : 'MODE POLLING'}
+                {isLoading ? ' (chargement...)' : ` (${agents.length} actifs)`}
+              </Text>
             </View>
           </View>
-          <TouchableOpacity 
+          <TouchableOpacity
             onPress={centerOnParakou}
             style={[styles.actionBtn, { backgroundColor: isDark ? 'rgba(255,255,255,0.05)' : 'rgba(0,0,0,0.03)' }]}
+            {...a11y.button('Centrer la carte', 'Recentrer la carte sur Parakou')}
           >
             <Navigation size={22} color={colors.text} />
           </TouchableOpacity>
@@ -86,9 +104,10 @@ export const FleetTrackingScreen: React.FC = () => {
             </Animated.View>
           </View>
 
-          <TouchableOpacity 
+          <TouchableOpacity
             style={[styles.expandBtn, { backgroundColor: colors.card }]}
             onPress={() => setIsImmersive(!isImmersive)}
+            {...a11y.button(isImmersive ? 'Réduire la carte' : 'Agrandir la carte')}
           >
             {isImmersive ? <Minimize2 size={20} color={colors.text} /> : <Maximize2 size={20} color={colors.text} />}
           </TouchableOpacity>
@@ -123,7 +142,8 @@ export const FleetTrackingScreen: React.FC = () => {
                 <Text style={[styles.statusTag, { color: colors.tint }]}>{c.status.toUpperCase()}</Text>
                 <TouchableOpacity
                   style={[styles.callSmall, { backgroundColor: isDark ? 'rgba(255,255,255,0.05)' : 'rgba(0,0,0,0.03)' }]}
-                  onPress={() => Linking.openURL('tel:+22900000000')}
+                  onPress={() => Linking.openURL('tel:+229****0000')}
+                  {...a11y.button('Appeler le coursier', `Appeler ${c.name}`)}
                 >
                   <Phone size={14} color={colors.text} />
                 </TouchableOpacity>

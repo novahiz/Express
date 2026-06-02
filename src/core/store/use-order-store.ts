@@ -1,8 +1,10 @@
 import { create } from 'zustand';
 import { persist, createJSONStorage } from 'zustand/middleware';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import NetInfo from '@react-native-community/netinfo';
 import { supabase } from '../lib/supabase';
 import { Order, PlatformSettings } from '../types/order';
+import { withRetry, isOfflineError } from '../utils/retry';
 
 interface OrderState {
   orders: Order[];
@@ -83,6 +85,13 @@ export const useOrderStore = create<OrderState>()(
       fetchOrders: async (userId: string, options: { isAgent?: boolean, isAdmin?: boolean } = {}) => {
         set({ isLoading: true });
         try {
+          // Check network state first — keep cached data if offline
+          const netState = await NetInfo.fetch();
+          if (!netState.isConnected) {
+            set({ isLoading: false });
+            return;
+          }
+
           const { isAgent, isAdmin } = options;
           let query = supabase
             .from('orders')
@@ -156,21 +165,22 @@ export const useOrderStore = create<OrderState>()(
 
       acceptOrder: async (orderId: string, agentId: string) => {
         try {
-          const { data, error } = await supabase
-            .rpc('accept_order_v2', { 
-              target_order_id: orderId, 
-              target_agent_id: agentId 
-            });
+          const { data, error } = await withRetry(() =>
+            supabase.rpc('accept_order_v2', {
+              target_order_id: orderId,
+              target_agent_id: agentId,
+            })
+          );
 
           if (error) throw error;
-          
+
           if (!data?.success) {
             throw new Error(data?.message || 'Impossible d\'accepter cette commande.');
           }
-          
+
           const { orders } = get();
-          set({ 
-            orders: orders.map(o => o.id === orderId ? { ...o, status: 'assigned', agentId } : o) 
+          set({
+            orders: orders.map(o => o.id === orderId ? { ...o, status: 'assigned', agentId } : o),
           });
         } catch (e) {
           console.error('[OrderStore] Error accepting order:', e);

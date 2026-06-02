@@ -36,12 +36,11 @@ import { AdminSystemScreen } from '../features/admin/screens/AdminSystemScreen';
 import { AdminLogsScreen } from '../features/admin/screens/AdminLogsScreen';
 import { AdminReportsScreen } from '../features/admin/screens/AdminReportsScreen';
 
-import { ManagerNavigator, AdminNavigator } from './ManagementNavigators';
-import AgentNavigator from './AgentNavigator';
-import EnterpriseNavigator from './EnterpriseNavigator';
-import ClientNavigator from './ClientNavigator';
-
 import { RootStackParamList } from './types';
+
+// Note: ManagerNavigator, AdminNavigator, AgentNavigator, EnterpriseNavigator, ClientNavigator
+// are kept as standalone navigators for potential nested navigation or deep-linking.
+// The screens below are registered directly in the root stack for role-based access.
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
 

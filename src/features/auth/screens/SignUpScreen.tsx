@@ -15,8 +15,9 @@ import { ChevronLeft, ArrowRight, CheckCircle2 } from 'lucide-react-native';
 import { useTheme } from '../../../core/theme/ThemeContext';
 import AppBackground from '../../../core/components/AppBackground';
 import ModernToast from '../../../core/components/ModernToast';
-import { useSignUp } from '../hooks/use-signup';
-import { Step1, Step2 } from '../components/SignUpSteps';
+import { useAuth } from '../hooks/use-signup';
+import { a11y } from '../../../core/utils/a11y';
+import { SignUpSteps } from '../components/SignUpSteps';
 import CountryPicker, { DARK_THEME, DEFAULT_THEME } from 'react-native-country-picker-modal';
 import { CountrySelectionModal, Country } from '../components/CountrySelectionModal';
 
@@ -60,7 +61,12 @@ export function SignUpScreen() {
       <AppBackground variant="welcome" />
       <SafeAreaView style={{ flex: 1 }} edges={['top', 'left', 'right', 'bottom']}>
         <View style={styles.header}>
-          <TouchableOpacity onPress={handleBack} style={styles.backBtn}>
+          <TouchableOpacity
+            onPress={handleBack}
+            style={styles.backBtn}
+            accessibilityLabel="Retour"
+            accessibilityRole="button"
+          >
             <ChevronLeft size={28} color={colors.text} />
           </TouchableOpacity>
           
@@ -108,10 +114,11 @@ export function SignUpScreen() {
             )}
 
             <View style={styles.footer}>
-              <TouchableOpacity 
-                style={[styles.nextBtn, { backgroundColor: colors.primary }]} 
+              <TouchableOpacity
+                style={[styles.nextBtn, { backgroundColor: colors.primary }]}
                 onPress={handleNext}
                 disabled={loading}
+                {...a11y.button(loading ? 'Chargement...' : 'Continuer', 'Passer à l\'étape suivante')}
               >
                 {loading ? (
                   <ActivityIndicator color="#FFF" />

@@ -90,6 +90,7 @@
       "user_already_registered": "Un compte existe déjà avec cette adresse email.",
       "email_already_sent": "Un email a déjà été envoyé récemment.",
       "email_rate_limit": "Trop de tentatives. Réessayez dans un instant.",
+      "invalid_email_format": "Format email invalide.",
       "signup_first_last_required": "Veuillez renseigner votre prénom et votre nom.",
       "signup_country_required": "Veuillez renseigner votre pays.",
       "signup_city_required": "Veuillez renseigner votre ville.",

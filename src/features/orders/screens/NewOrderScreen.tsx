@@ -12,6 +12,7 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { ChevronLeft, ArrowRight, CheckCircle } from 'lucide-react-native';
 import { useTheme } from '../../../core/theme/ThemeContext';
+import { a11y } from '../../../core/utils/a11y';
 import AppBackground from '../../../core/components/AppBackground';
 import { useOrderForm } from '../hooks/use-order-form';
 import { OrderStep1, OrderStep2, OrderStep3 } from '../components/OrderSteps';
@@ -35,7 +36,7 @@ export const NewOrderScreen: React.FC = () => {
       <AppBackground variant="welcome" />
       <SafeAreaView style={{ flex: 1 }} edges={['top', 'left', 'right', 'bottom']}>
         <View style={styles.header}>
-          <TouchableOpacity onPress={prevStep} style={styles.backBtn}>
+          <TouchableOpacity onPress={prevStep} style={styles.backBtn} {...a11y.button('Retour')}>
             <ChevronLeft size={28} color={colors.text} />
           </TouchableOpacity>
           <Text style={[styles.headerTitle, { color: colors.text }]}>Nouvelle Expédition</Text>
@@ -64,10 +65,14 @@ export const NewOrderScreen: React.FC = () => {
             {step === 3 && <OrderStep3 formData={formData} handleInputChange={handleInputChange} calculateTotal={calculateTotal} />}
 
             <View style={styles.footer}>
-              <TouchableOpacity 
-                style={[styles.nextBtn, { backgroundColor: colors.primary }]} 
+              <TouchableOpacity
+                style={[styles.nextBtn, { backgroundColor: colors.primary }]}
                 onPress={step === 3 ? handleCreateOrder : nextStep}
                 disabled={isSubmitting}
+                {...a11y.button(
+                  step === 3 ? 'Confirmer la commande' : 'Continuer',
+                  isSubmitting ? 'Envoi en cours' : `Étape ${step} sur 3`
+                )}
               >
                 {isSubmitting ? (
                   <ActivityIndicator color="#FFF" />

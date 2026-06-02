@@ -13,6 +13,7 @@ import { BlurView } from 'expo-blur';
 import { CheckCircle2, ChevronRight, Clock3, Mail, RefreshCw } from 'lucide-react-native';
 import Animated, { FadeInDown, FadeInUp } from 'react-native-reanimated';
 import i18n from '../../../core/i18n';
+import { a11y } from '../../../core/utils/a11y';
 import { AppTextInput } from '../../../core/components/ui/AppTextInput';
 
 const { width } = Dimensions.get('window');
@@ -143,6 +144,7 @@ export const VerificationUI: React.FC<VerificationUIProps> = ({
                 inputMode="numeric"
                 maxLength={OTP_LENGTH}
                 selectTextOnFocus
+                {...a11y.input(`Code chiffre ${index + 1} sur ${OTP_LENGTH}`, `Entrez le chiffre ${index + 1} du code de vérification`)}
                 {...(otpAutofillProps as any)}
               />
             ))}
@@ -160,6 +162,7 @@ export const VerificationUI: React.FC<VerificationUIProps> = ({
               { backgroundColor: colors.primary },
               (loading || isIncomplete) && styles.disabledButton,
             ]}
+            {...a11y.button(i18n.t('auth.verification.submit'), loading ? 'Vérification en cours' : 'Valider le code de vérification')}
           >
             {loading ? (
               <ActivityIndicator color="#FFFFFF" />
@@ -182,6 +185,10 @@ export const VerificationUI: React.FC<VerificationUIProps> = ({
               },
               (timer > 0 || isResendingEmail) && styles.disabledResend,
             ]}
+            {...a11y.button(
+              timer > 0 ? `Renvoyer dans ${timer}s` : i18n.t('auth.verification.resend'),
+              'Renvoyer un nouveau code de vérification'
+            )}
           >
             <RefreshCw size={16} color={colors.primary} />
             <Text style={[styles.resendText, { color: colors.primary }]}>
